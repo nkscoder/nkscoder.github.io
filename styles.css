@@ -1562,6 +1562,51 @@ main {
   color: var(--text);
 }
 
+.article-table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+}
+
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+  min-width: 520px;
+}
+
+.article-table th,
+.article-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article-table th {
+  color: var(--text);
+  font-weight: 600;
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.article-table td {
+  color: var(--text-muted);
+}
+
+.article-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.article-disclosure {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-subtle) !important;
+}
+
 
 
 /* ─── Responsive: tablet & mobile (must stay at end of file) ─── */

@@ -5,8 +5,15 @@
     <link>https://nkscoder.in/blog/</link>
     <description>NKSCoder blog by Nitesh Kumar Singh — Nitesh, niteshkumar, niteshkumarsingh, NKS Coder, NKS, NKS AI, coder — AI developer, Python coder. Ollama AI, LLM guides, Django fintech &amp; backend case studies at nkscoder.in.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Sep 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://nkscoder.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI &amp; BOB PDFs (2026)</title>
+      <link>https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html</link>
+      <guid isPermaLink="true">https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0530</pubDate>
+      <description>Learn how Indian bank statement PDFs from SBI, HDFC, ICICI, Axis, and Bank of Baroda are parsed for loans and ITR—covering multi-page ledgers, OCR, EOD average balance, and NACH EMI detection.</description>
+    </item>
     <item>
       <title>StatementIQ Supports 200+ Indian Bank Statements — PDF, Excel and UPI</title>
       <link>https://nkscoder.in/blog/statementiq-200-plus-indian-banks.html</link>

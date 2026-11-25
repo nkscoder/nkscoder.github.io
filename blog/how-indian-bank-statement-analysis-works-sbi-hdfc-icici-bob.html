@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI &amp; BOB PDFs (2026)</title>
+  <meta name="description" content="Learn how Indian bank statement PDFs from SBI, HDFC, ICICI, Axis, and Bank of Baroda are parsed for loans and ITR—covering multi-page ledgers, OCR, EOD average balance, and NACH EMI detection.">
+  <meta name="keywords" content="Indian bank statement analysis, parse SBI HDFC ICICI BOB PDF, bank statement parser Python, EOD average bank balance, NACH EMI detection, FOIR calculation India, ITR bank statement analysis, Tesseract OCR bank statement, StatementIQ, Nitesh Kumar Singh, NKSCoder">
+  <meta name="author" content="Nitesh Kumar Singh">
+  <link rel="author" href="https://nkscoder.in/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NKSCoder">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">
+  <meta property="og:title" content="How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI &amp; BOB PDFs (2026)">
+  <meta property="og:description" content="Learn how Indian bank statement PDFs from SBI, HDFC, ICICI, Axis, and Bank of Baroda are parsed for loans and ITR—covering multi-page ledgers, OCR, EOD average balance, and NACH EMI detection.">
+  <meta property="og:image" content="https://nkscoder.in/assets/blog/indian-bank-statement-parsing-hero.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="How Indian bank statement analysis parses SBI, HDFC, ICICI, Axis, and Bank of Baroda PDFs for loans and ITR">
+  <meta property="article:published_time" content="2026-11-25">
+  <meta property="article:modified_time" content="2026-11-25">
+  <meta property="article:author" content="Nitesh Kumar Singh">
+  <meta property="article:section" content="Engineering &amp; Fintech">
+  <meta property="article:tag" content="Bank Statement Analysis">
+  <meta property="article:tag" content="Python">
+  <meta property="article:tag" content="Indian Banking">
+  <meta property="article:tag" content="OCR">
+  <meta property="article:tag" content="ITR &amp; Loans">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Indian Bank Statement Analysis Works: SBI, HDFC, ICICI &amp; BOB PDFs (2026)">
+  <meta name="twitter:description" content="Multi-page ledger parsing, Tesseract OCR, EOD ABB, NACH EMI detection, and ITR categorization explained by a Python backend engineer.">
+  <meta name="twitter:image" content="https://nkscoder.in/assets/blog/indian-bank-statement-parsing-hero.jpg">
+  <link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../styles.css" as="style">
+  <link rel="stylesheet" href="../assets/fonts/fonts-inter.css">
+  <link rel="stylesheet" href="../assets/fonts/fonts-mono.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI & BOB PDFs (2026)",
+    "description": "Learn how Indian bank statement PDFs from SBI, HDFC, ICICI, Axis, and Bank of Baroda are parsed for loans and ITR—covering multi-page ledgers, OCR, EOD average balance, and NACH EMI detection.",
+    "image": "https://nkscoder.in/assets/blog/indian-bank-statement-parsing-hero.jpg",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-25",
+    "author": {
+      "@type": "Person",
+      "name": "Nitesh Kumar Singh",
+      "url": "https://nkscoder.in/",
+      "jobTitle": "Senior Python Backend Developer & Creator of StatementIQ"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Nitesh Kumar Singh",
+      "url": "https://nkscoder.in/"
+    },
+    "url": "https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html",
+    "mainEntityOfPage": "https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html",
+    "keywords": [
+      "Indian bank statement analysis",
+      "SBI HDFC ICICI BOB PDF parser",
+      "EOD average bank balance",
+      "NACH EMI detection",
+      "FOIR calculation",
+      "ITR bank statement categorization",
+      "Tesseract OCR PDF",
+      "StatementIQ"
+    ],
+    "articleSection": "Engineering & Fintech",
+    "inLanguage": "en-IN",
+    "isPartOf": { "@id": "https://nkscoder.in/blog/#blog" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nkscoder.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://nkscoder.in/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "How Indian Bank Statement Analysis Works", "item": "https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which Indian banks and wallet exports are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Modern automated parsers support 200+ Indian banks across public-sector banks (SBI, Bank of Baroda, PNB, Canara Bank, Union Bank), private banks (HDFC, ICICI, Axis, Kotak Mahindra, IndusInd, Yes Bank), small-finance banks, regional rural banks (RRBs), cooperative banks, and UPI wallet exports from PhonePe, Google Pay, and Paytm in PDF, Excel (.xlsx/.xls), and CSV formats."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to upload a password-protected bank statement PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, as long as the analyzer only asks for the document's PDF open password (typically derived from your Customer ID, date of birth, or PAN) to decrypt the file in memory. You should never enter your net banking login ID, transaction password, ATM PIN, or banking OTPs into any statement analysis tool."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is End-of-Day Average Bank Balance (EOD ABB) calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "End-of-Day Average Bank Balance (EOD ABB) takes the closing balance on each calendar day of the statement period—carrying forward the previous day's closing balance on days with zero transactions—and divides the sum of daily closing balances by the exact number of calendar days. Unlike a simple row average, EOD ABB cannot be skewed by dozens of small UPI transactions on a single day."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does bank statement analysis help with ITR filing and loan approval?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For loans, lenders evaluate EOD ABB, recurring NACH/NBFC EMIs, Fixed Obligation to Income Ratio (FOIR), and cheque or ECS bounces. For ITR filing and CA audits, automated analysis separates salary, bank interest, and business receipts from circular self-transfers, saving hours of manual ledger tagging."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="../index.html" class="logo" aria-label="NKSCoder home">
+        <picture>
+          <source type="image/avif" srcset="../assets/brand/nkscoder-logo-72.avif" width="72" height="72">
+          <source type="image/webp" srcset="../assets/brand/nkscoder-logo-72.webp" width="72" height="72">
+          <img src="../assets/brand/nkscoder-logo-fallback.png" alt="NKSCoder logo" class="logo-img" width="36" height="36" decoding="async">
+        </picture>
+        <span class="logo-text"><span class="logo-bracket">&lt;</span>NKSCoder<span class="logo-bracket">/&gt;</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="/blog/" class="nav-link active">Blog</a></li>
+        <li><a href="/login/" class="nav-link">Studio</a></li>
+        <li><a href="/contact.html" class="nav-link nav-link--cta">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="article-page">
+    <article class="container article">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a> · <a href="index.html">Blog</a> · Indian Bank Statement Analysis
+      </nav>
+
+      <header class="article-header">
+        <span class="blog-tag">Engineering · Fintech · Indian Banking</span>
+        <h1>How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI &amp; BOB PDFs for Loans &amp; ITR</h1>
+        <p class="article-meta">
+          By <strong>Nitesh Kumar Singh</strong> · Senior Python Backend Developer ·
+          <time datetime="2026-11-25">November 25, 2026</time>
+        </p>
+      </header>
+
+      <figure class="article-hero-img">
+        <picture>
+          <source type="image/avif" srcset="../assets/blog/indian-bank-statement-parsing-hero.avif">
+          <source type="image/webp" srcset="../assets/blog/indian-bank-statement-parsing-hero.webp">
+          <img src="../assets/blog/indian-bank-statement-parsing-hero.jpg" alt="Indian bank statement analysis pipeline parsing SBI, HDFC, ICICI, Axis, and BOB PDFs into EOD ABB, NACH EMI, FOIR, and ITR metrics" width="1280" height="720" decoding="async">
+        </picture>
+      </figure>
+
+      <div class="article-content">
+        <div class="article-answer">
+          <p><strong>TL;DR:</strong> Analyzing an Indian bank statement is not simple text extraction. A reliable pipeline must decrypt password-protected PDFs, reconstruct narrations that wrap across page boundaries, fall back to OCR on scanned passbooks, verify running balances deterministically, and compute <strong>End-of-Day Average Bank Balance (EOD ABB)</strong>, <strong>NACH/NBFC EMIs</strong>, <strong>FOIR</strong>, bounces, and <strong>ITR tax buckets</strong>.</p>
+        </div>
+
+        <p class="article-lead">
+          Ask any Chartered Accountant, home-loan applicant, or MSME founder in India what slows down loan underwriting or ITR season, and the answer is almost always the same: a <strong>30-to-50-page bank statement PDF</strong> packed with hundreds of ₹40 UPI pings, cryptic NEFT references, and multi-line NACH debits.
+        </p>
+
+        <p>
+          Whether the file comes from <strong>SBI, HDFC Bank, ICICI Bank, Axis Bank, Bank of Baroda (BOB), PNB, or Canara Bank</strong>, every bank ships a different table layout, date convention, and narration style. Manually copying rows into Excel breaks as soon as a 12-month statement hits 800+ transactions—and a single missed bounce entry or miscalculated average balance can stall a loan file or distort an ITR computation.
+        </p>
+
+        <p>
+          That exact engineering bottleneck is why I built <a href="https://statementiq.in/bank-statement-analysis" rel="noopener" target="_blank">StatementIQ bank statement analysis</a>. Instead of asking an LLM to guess numbers from raw PDF text—which causes math hallucinations—the pipeline uses <strong>deterministic Python parsing, running-balance verification, and Tesseract OCR</strong> to extract a clean ledger first, and only then layers financial classification and insights on top.
+        </p>
+
+        <h2>1. Why Indian Bank Statement PDFs Are Hard to Parse</h2>
+        <p>
+          If you have ever tried running a generic PDF-to-Excel converter on an Indian bank statement, you already know how quickly the columns collapse. In production across 200+ Indian banks, four specific failure modes appear repeatedly.
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Bank / Export</th>
+                <th>Common Layout Quirk</th>
+                <th>Parsing Strategy Needed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SBI (State Bank of India)</strong></td>
+                <td><code>Txn Date</code> vs. <code>Value Date</code> columns, long YONO/UPI narrations wrapping across 3–4 lines, repeated page headers</td>
+                <td>Header-row synonym scoring + multi-line stitcher until next date anchor</td>
+              </tr>
+              <tr>
+                <td><strong>HDFC Bank</strong></td>
+                <td>Title metadata block above row 10, <code>Withdrawal Amt.</code> / <code>Deposit Amt.</code>, Chq/Ref No. wrapping into next line</td>
+                <td>Dynamic header discovery + column X-coordinate bounding boxes</td>
+              </tr>
+              <tr>
+                <td><strong>ICICI Bank</strong></td>
+                <td>Single signed amount or <code>Dr</code>/<code>Cr</code> type column depending on retail vs. corporate export, summary boxes mid-page</td>
+                <td>Signed-amount normalization + summary/footer row filtering</td>
+              </tr>
+              <tr>
+                <td><strong>Axis Bank &amp; Kotak</strong></td>
+                <td>Borderless tables where a transaction row splits right across a PDF page break</td>
+                <td>Cross-page state buffer carrying open narration lines to page <code>N+1</code></td>
+              </tr>
+              <tr>
+                <td><strong>Bank of Baroda, PNB, Canara &amp; Cooperatives</strong></td>
+                <td>Legacy core-banking exports, flattened print PDFs, or scanned branch passbooks without embedded text</td>
+                <td>300 DPI rasterization + Tesseract OCR + row-coordinate clustering</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Multi-Page Wrapped Narrations &amp; Page Boundary Breaks</h3>
+        <p>
+          Indian NEFT, RTGS, IMPS, and UPI descriptions routinely exceed column width. In a standard SBI or HDFC statement PDF, a single transaction can span four visual lines: line 1 holds the date, debit amount, and closing balance, while lines 2–4 hold the rest of the narration—and sometimes the PDF generator inserts a page break right between line 2 and line 3.
+        </p>
+        <p>
+          If a parser treats each visual line as a row, it creates orphan rows with missing dates and amounts. In Python, the reliable fix is a <strong>stateful row accumulator</strong> that:
+        </p>
+        <ul>
+          <li>Strips repeated page headers, branch addresses, and "Carried Forward / Brought Forward" banners before stitching rows.</li>
+          <li>Detects a new transaction only when a valid date token (<code>DD/MM/YYYY</code>, <code>DD-MMM-YYYY</code>, or <code>DD-MM-YY</code>) anchors the date column's X-coordinate.</li>
+          <li>Appends subsequent lines without a date anchor to the active transaction's narration buffer—even across a page boundary.</li>
+          <li>Validates every parsed row against the ledger invariant: <code>prev_balance + credit - debit == curr_balance</code> (within ₹0.01 rounding tolerance).</li>
+        </ul>
+
+        <pre><code>def reconcile_ledger(rows):
+    """Verify deterministic math across stitched multi-page rows."""
+    mismatches = []
+    for i in range(1, len(rows)):
+        prev_bal = rows[i - 1]["balance"]
+        expected = round(prev_bal + rows[i]["credit"] - rows[i]["debit"], 2)
+        if abs(expected - rows[i]["balance"]) &gt; 0.01:
+            mismatches.append((i, expected, rows[i]["balance"]))
+    return mismatches</code></pre>
+
+        <h3>Scanned &amp; Image-Based Statements (Tesseract OCR)</h3>
+        <p>
+          While private banks usually ship vector PDFs with selectable text, borrowers visiting a branch of a public-sector bank, Regional Rural Bank (RRB), or urban cooperative bank often receive a <strong>scanned PDF or mobile-captured passbook</strong>. Running <code>pdfplumber</code> or standard text extraction on those returns an empty string.
+        </p>
+        <p>
+          To handle scanned pages without breaking the downstream schema, the pipeline checks selectable character density per page first:
+        </p>
+        <ol>
+          <li><strong>Render at 300 DPI</strong> so decimal points (<code>1,245.50</code> vs <code>1,24550</code>) and slash separators in dates remain crisp.</li>
+          <li><strong>Preprocess with grayscale conversion, adaptive thresholding, and deskewing</strong> to fix crooked branch scans and faded dot-matrix ink.</li>
+          <li><strong>Run Tesseract OCR with layout preservation</strong> (PSM modes tuned for tabular data) and extract word bounding boxes <code>(x0, y0, x1, y1, text)</code>.</li>
+          <li><strong>Cluster words by Y-coordinate tolerance</strong> into rows and assign each token to Date, Narration, Debit, Credit, or Balance columns using learned column X-ranges.</li>
+        </ol>
+        <p>
+          For a broader overview of how document AI pipelines switch between native text and OCR, see my earlier guide on <a href="how-ai-reads-pdf-documents.html">how AI reads PDF documents</a>.
+        </p>
+
+        <h3>Password-Protected PDFs: Open Password vs. Banking Credentials</h3>
+        <p>
+          Almost every emailed statement from HDFC, SBI, ICICI, Axis, or Kotak is encrypted with an AES/RC4 PDF password—usually a combination of your Customer ID, first four letters of your name, date of birth (<code>DDMMYYYY</code>), or PAN.
+        </p>
+        <p>
+          From a security and architecture standpoint, there is one non-negotiable rule: <strong>only the PDF open password is ever needed</strong> to unlock the document bytes in memory (using libraries like <code>pypdf</code> or <code>qpdf</code>) so the parser can read the ledger. You should <strong>never</strong> share net banking user IDs, login passwords, ATM PINs, or SMS OTPs to analyze a statement.
+        </p>
+
+        <h3>Messy UPI Strings (PhonePe, GPay, Paytm Extraction)</h3>
+        <p>
+          Roughly 60–80% of rows in a modern Indian retail account are UPI transactions. Raw bank narrations look like cryptographic soup:
+        </p>
+        <pre><code>UPI/DR/429810345612/SWIGGY/YESB/swiggyupi@yesbank/Food order
+UPI-ZOMATO MEDIA PVT LTD-zomato@hdfcbank-429911203948-Payment
+WDL TFR UPI/430188291045/PhonePe/paytmqr281005050101@paytm</code></pre>
+        <p>
+          Notice two traps here. First, <strong>UPI is a payment rail, not an expense category</strong>—if your parser labels every <code>UPI/</code> row as "UPI Transfers," your CA or loan officer still has zero visibility into where the money went. Second, app names like <code>PhonePe</code>, <code>GPay</code>, or <code>Paytm</code> often appear inside the VPA or gateway segment even when the actual counterparty is a kirana store, landlord, or fuel pump.
+        </p>
+        <p>
+          A proper Indian narration normalizer splits on <code>/</code> and <code>-</code>, strips 12-digit UTR/RRN numbers and IFSC/bank handles (<code>@okicici</code>, <code>@ybl</code>, <code>@okaxis</code>, <code>@paytm</code>), extracts the true merchant or counterparty token, and preserves <code>payment_mode = "UPI"</code> as a separate dimension from <code>category = "Food &amp; Dining"</code> or <code>"Rent"</code>.
+        </p>
+
+        <h2>2. Core Financial &amp; Loan Readiness Metrics Extracted</h2>
+        <p>
+          Once the raw transaction table passes balance reconciliation, the analytics engine computes the exact underwriting and tax metrics that Indian banks, NBFCs, and Chartered Accountants rely on.
+        </p>
+
+        <h3>End-of-Day Average Bank Balance (EOD ABB) vs. Simple Row Average</h3>
+        <p>
+          When borrowers calculate their own "average balance" in Excel, they almost always run <code>=AVERAGE(BalanceColumn)</code>. Banks and NBFCs <strong>never</strong> use a simple row average—they calculate <strong>End-of-Day Average Bank Balance (EOD ABB)</strong>.
+        </p>
+        <p>
+          Here is why row averages mislead you: suppose your salary of ₹1,00,000 hits on Day 1 and you make 15 small UPI payments of ₹100 on Day 1 while the balance sits near ₹98,500. Then on Day 3 you pay rent and EMIs, dropping your balance to ₹8,000 for the remaining 27 days of the month with only 2 transactions.
+        </p>
+        <ul>
+          <li><strong>Simple row average:</strong> Weighted heavily toward Day 1 because 15 rows happened on Day 1—falsely reporting ~₹88,000.</li>
+          <li><strong>True EOD ABB:</strong> Uses exactly <strong>one closing balance per calendar day</strong> (carrying forward the previous day's closing balance on zero-transaction days) and divides by the total calendar days in the period—accurately revealing ~₹14,000.</li>
+        </ul>
+
+        <pre><code># EOD ABB formula over a 30-day statement window
+EOD_ABB = sum(closing_balance[day] for day in calendar_days) / len(calendar_days)</code></pre>
+
+        <h3>NACH / NBFC EMI Detection &amp; FOIR Indicators</h3>
+        <p>
+          Before approving a personal loan, home loan, or business working-capital line, underwriters calculate your <strong>FOIR (Fixed Obligation to Income Ratio)</strong>:
+        </p>
+        <pre><code>FOIR (%) = (Total Monthly EMIs + Fixed Obligations) / Net Monthly Income × 100</code></pre>
+        <p>
+          Most Indian lenders look for a comfortable FOIR (often in the 40%–55% range depending on income bracket and loan product). To estimate FOIR accurately from a statement, the parser scans for:
+        </p>
+        <ul>
+          <li><strong>NACH / ECS / ACH debit mandates:</strong> Keywords like <code>NACH-DR</code>, <code>ACH D-</code>, <code>ECS/</code>, mandate UMRN references, and auto-debit tags tied to banks and NBFCs.</li>
+          <li><strong>Periodic fixed-amount outflows:</strong> Repeating debits of an identical or near-identical amount hitting within a ±3 day window every month (for example, ₹14,850 on the 5th of every month).</li>
+          <li><strong>Verified recurring salary / business cash inflows:</strong> Differentiating genuine employer payroll (<code>NEFT/SAL</code>, consistent monthly credit dates) from one-off refunds or family transfers.</li>
+        </ul>
+
+        <h3>Cheque / ECS Bounce &amp; Penalty Charge Flagging</h3>
+        <p>
+          Nothing triggers an instant underwriting query faster than an unnoticed bounce. Even if a borrower maintains a healthy closing balance, a single mid-month inward cheque return or failed NACH auto-debit signals cash-timing stress. The parser flags:
+        </p>
+        <ul>
+          <li><strong>Inward/Outward Cheque Returns:</strong> <code>CHQ RET</code>, <code>CHEQUE RETURN</code>, <code>CLG RET</code>, <code>INSUFFICIENT FUNDS</code>.</li>
+          <li><strong>NACH / ECS Return Charges:</strong> <code>NACH RTN CHG</code>, <code>ECS RETURN</code>, <code>SI FAIL</code>, and matching bank penalty debits (₹250–₹590 + GST).</li>
+          <li><strong>Account Maintenance Penalties:</strong> <code>AMB CHG</code>, <code>MIN BAL CHARGE</code>, <code>SMS CHG</code>, or penal interest entries.</li>
+        </ul>
+
+        <h3>Circular / Self-Transfer Netting &amp; ITR-Ready Tax Categorization</h3>
+        <p>
+          Most Indian professionals and business owners maintain at least two or three accounts—for instance, a salary account in HDFC, a joint/savings account in SBI, and a current account in ICICI or BOB. If you transfer ₹50,000 from your HDFC account to your SBI account every month, a naive sum of credits double-counts your income by ₹6,00,000 a year.
+        </p>
+        <p>
+          For both loan turnover assessment and <strong>ITR preparation</strong>, deterministic rules + entity matching help with:
+        </p>
+        <ul>
+          <li><strong>Self-transfer &amp; circular flow netting:</strong> Detecting transfers bearing the account holder's own name, matching counterpart account patterns, or rapid round-trip credit/debit pairs within 24–72 hours.</li>
+          <li><strong>ITR-ready bucketing:</strong> Grouping savings/FD interest credits (<code>INT.PD</code>, <code>INTEREST CREDIT</code> for Section 80TTA/80TTB checks), salary credits, dividend payouts, GST/TDS/advance tax challan debits, and vendor/business receipts into clean Excel schedules for your CA.</li>
+        </ul>
+
+        <p>
+          If you want to dive deeper into the backend architecture behind multi-bank column mapping and NBFC credit reports, check out my two-part engineering case study: <a href="bank-statement-nbfc-part-1-platform-parsing.html">NBFC Platform Part 1: Multi-Bank Parsing</a> and <a href="bank-statement-nbfc-part-2-ai-reports.html">Part 2: AI Reports</a>.
+        </p>
+
+        <h2>3. Step-by-Step Guide: How to Analyze Your Bank Statement in 30 Seconds</h2>
+        <p>
+          You do not need to write Python scripts or spend Sunday afternoon fighting Excel <code>SUMIFS</code> formulas to check your own loan readiness or prepare ITR summaries. Here is the fastest workflow:
+        </p>
+        <ol>
+          <li>
+            <strong>Step 1 — Download your official statement:</strong> Log in to your bank's net banking portal or official mobile app (SBI YONO, HDFC NetBanking, ICICI iMobile, Axis, or BOB World) and export a <strong>3-, 6-, or 12-month statement</strong> in PDF or Excel (<code>.xlsx</code>/<code>.xls</code>) format. Always prefer the native digital PDF over a print-to-PDF screenshot for maximum accuracy.
+          </li>
+          <li>
+            <strong>Step 2 — Upload for an instant preview:</strong> Open the <a href="https://statementiq.in/guest-upload" rel="noopener" target="_blank">free instant preview on StatementIQ</a>. Drop your PDF, Excel, or UPI wallet export—no account login is required for the quick mini preview. If your bank PDF is password-protected, enter only the document open password so it can be decrypted safely.
+          </li>
+          <li>
+            <strong>Step 3 — Review your FinHealth preview &amp; export audit files:</strong> Within seconds, inspect your detected bank, opening/closing balances, EOD ABB trend, top spend categories, and EMI/bounce flags. When you need the complete transaction-level workbook for your CA, ITR filing, or loan application, you can optionally unlock the full <strong>Excel + PDF audit report starting at ₹99</strong>.
+          </li>
+        </ol>
+
+        <h2>4. Frequently Asked Questions (FAQ)</h2>
+
+        <h3>Which Indian banks and wallet exports are supported?</h3>
+        <p>
+          StatementIQ supports <strong>200+ Indian banks</strong>—including SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank, Bank of Baroda, PNB, Canara Bank, Union Bank, small-finance banks, payments banks, RRBs, and cooperative banks—as well as UPI wallet exports from PhonePe, Google Pay, and Paytm in PDF, Excel, and CSV formats. You can read more about format coverage in <a href="statementiq-200-plus-indian-banks.html">StatementIQ 200+ Indian banks support</a>.
+        </p>
+
+        <h3>Is it safe to upload a password-protected bank statement PDF?</h3>
+        <p>
+          Yes, provided the platform only asks for the <strong>PDF open password</strong> (such as your Customer ID, date of birth, or PAN format used to unlock the file) and never asks for your net banking username, login password, ATM PIN, or OTPs. The PDF password is used strictly to decrypt the file so transactions can be parsed.
+        </p>
+
+        <h3>How is End-of-Day Average Bank Balance (EOD ABB) calculated?</h3>
+        <p>
+          EOD ABB records the final closing balance at the end of every calendar day in your statement window. If no transactions occurred on a given day (like a Sunday or bank holiday), the previous day's closing balance carries forward unchanged. The daily closing balances are summed and divided by the exact number of calendar days in the period, ensuring high-frequency UPI days do not distort your true average liquidity.
+        </p>
+
+        <h3>How does bank statement analysis help with ITR filing and loan approval?</h3>
+        <p>
+          For loan applications, banks and NBFCs evaluate your EOD ABB, monthly salary or business cash-inflow consistency, active NACH/NBFC EMIs (FOIR), and cheque/ECS bounces. For ITR filing and CA audits, automated parsing separates taxable interest, salary, and business receipts from self-transfers and categorizes deductible expenses cleanly in Excel.
+        </p>
+
+        <div class="article-cta">
+          <p>Ready to turn a 40-page SBI, HDFC, ICICI, or BOB statement into clean EOD ABB, EMI, bounce, and ITR metrics in seconds?</p>
+          <a href="https://statementiq.in/" class="btn btn--primary" rel="noopener" target="_blank">StatementIQ — AI Bank Statement Analysis</a>
+          <a href="/blog/" class="btn btn--ghost">All NKSCoder Guides</a>
+        </div>
+
+        <p class="article-disclosure">
+          <strong>Disclosure:</strong> StatementIQ is built and maintained by Nitesh Kumar Singh.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Nitesh Kumar Singh · <a href="https://nkscoder.in">nkscoder.in</a></p>
+      <div class="footer-links">
+        <a href="/blog/">← Back to Blog</a>
+        <a href="/login/">Studio</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>
