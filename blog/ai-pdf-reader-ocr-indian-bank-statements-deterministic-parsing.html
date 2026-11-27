@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI PDF Reader &amp; OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)</title>
+  <meta name="description" content="Discover how an AI PDF reader and OCR pipeline extracts accurate text from Indian bank statements (SBI, HDFC, ICICI, BOB) without LLM math hallucinations—powering StatementIQ FinHealth checks and ITR exports.">
+  <meta name="keywords" content="AI PDF reader, OCR Indian bank statements, deterministic PDF parsing vs LLM, Tesseract OCR bank statement, SBI HDFC ICICI BOB PDF reader, FinHealth check, CAM FOIR audit, StatementIQ, Nitesh Kumar Singh, NKSCoder">
+  <meta name="author" content="Nitesh Kumar Singh">
+  <link rel="author" href="https://nkscoder.in/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NKSCoder">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html">
+  <meta property="og:title" content="AI PDF Reader &amp; OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)">
+  <meta property="og:description" content="Discover how an AI PDF reader and OCR pipeline extracts accurate text from Indian bank statements (SBI, HDFC, ICICI, BOB) without LLM math hallucinations—powering StatementIQ FinHealth checks and ITR exports.">
+  <meta property="og:image" content="https://nkscoder.in/assets/blog/ai-pdf-reader-ocr-bank-statements-hero.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="AI PDF Reader and Tesseract OCR deterministic parsing pipeline for Indian bank statements">
+  <meta property="article:published_time" content="2026-11-25">
+  <meta property="article:modified_time" content="2026-11-27">
+  <meta property="article:author" content="Nitesh Kumar Singh">
+  <meta property="article:section" content="Engineering &amp; OCR">
+  <meta property="article:tag" content="AI PDF Reader">
+  <meta property="article:tag" content="Tesseract OCR">
+  <meta property="article:tag" content="Deterministic Parsing">
+  <meta property="article:tag" content="Indian Bank Statements">
+  <meta property="article:tag" content="StatementIQ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI PDF Reader &amp; OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)">
+  <meta name="twitter:description" content="Discover how an AI PDF reader and OCR pipeline extracts accurate text from Indian bank statements (SBI, HDFC, ICICI, BOB) without LLM math hallucinations—powering StatementIQ FinHealth checks and ITR exports.">
+  <meta name="twitter:image" content="https://nkscoder.in/assets/blog/ai-pdf-reader-ocr-bank-statements-hero.jpg">
+  <link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../styles.css" as="style">
+  <link rel="stylesheet" href="../assets/fonts/fonts-inter.css">
+  <link rel="stylesheet" href="../assets/fonts/fonts-mono.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "AI PDF Reader & OCR for Indian Bank Statements: Why Deterministic Parsing Beats Pure LLMs (2026)",
+    "description": "Discover how an AI PDF reader and OCR pipeline extracts accurate text from Indian bank statements (SBI, HDFC, ICICI, BOB) without LLM math hallucinations—powering StatementIQ FinHealth checks and ITR exports.",
+    "image": "https://nkscoder.in/assets/blog/ai-pdf-reader-ocr-bank-statements-hero.jpg",
+    "datePublished": "2026-11-25",
+    "dateModified": "2026-11-27",
+    "author": {
+      "@type": "Person",
+      "name": "Nitesh Kumar Singh",
+      "url": "https://nkscoder.in/",
+      "jobTitle": "Senior Python Backend Developer & Creator of StatementIQ"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "NKSCoder",
+      "url": "https://nkscoder.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nkscoder.in/assets/brand/nkscoder-logo-fallback.png"
+      }
+    },
+    "url": "https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html",
+    "mainEntityOfPage": "https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html",
+    "about": [
+      { "@type": "Thing", "name": "AI PDF reader and OCR for Indian bank statements" },
+      { "@type": "SoftwareApplication", "name": "StatementIQ", "url": "https://statementiq.in/" }
+    ],
+    "mentions": [
+      { "@type": "WebSite", "name": "StatementIQ", "url": "https://statementiq.in/" }
+    ],
+    "keywords": [
+      "AI PDF reader",
+      "OCR bank statement",
+      "Tesseract OCR Indian bank PDF",
+      "deterministic parsing vs LLM",
+      "SBI HDFC ICICI BOB statement parser",
+      "FinHealth check",
+      "CAM FOIR audit",
+      "StatementIQ"
+    ],
+    "articleSection": "Engineering & OCR",
+    "inLanguage": "en-IN",
+    "isPartOf": { "@id": "https://nkscoder.in/blog/#blog" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nkscoder.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://nkscoder.in/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "AI PDF Reader & OCR for Indian Bank Statements", "item": "https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does an AI PDF reader extract text from scanned bank statements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When a page lacks selectable vector text, the AI PDF reader renders it at 300 DPI, applies grayscale conversion, adaptive thresholding, and deskewing, and runs Tesseract OCR with layout preservation to capture word bounding boxes. It then clusters words by row coordinates into Date, Narration, Debit, Credit, and Balance columns and checks the running balance before accepting the ledger."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why shouldn't pure LLMs be used alone to parse bank statement tables?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Pure LLMs predict tokens probabilistically rather than verifying accounting invariants. Across a 40-page Indian bank statement with 800+ rows, an LLM can shift a debit into a credit column, drop a decimal point, skip wrapped UPI narrations across page breaks, or hallucinate monthly totals. Deterministic Python parsing plus balance-invariant checks eliminate those math errors."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to upload password-protected Indian bank statement PDFs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. StatementIQ never asks for your net banking user ID, login password, ATM PIN, or SMS OTP—only the PDF open password needed to decrypt the document in memory. All uploaded files are transmitted and processed over encrypted HTTPS connections and automatically deleted after 7 days."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="../index.html" class="logo" aria-label="NKSCoder home">
+        <picture>
+          <source type="image/avif" srcset="../assets/brand/nkscoder-logo-72.avif" width="72" height="72">
+          <source type="image/webp" srcset="../assets/brand/nkscoder-logo-72.webp" width="72" height="72">
+          <img src="../assets/brand/nkscoder-logo-fallback.png" alt="NKSCoder logo" class="logo-img" width="36" height="36" decoding="async">
+        </picture>
+        <span class="logo-text"><span class="logo-bracket">&lt;</span>NKSCoder<span class="logo-bracket">/&gt;</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="/blog/" class="nav-link active">Blog</a></li>
+        <li><a href="/login/" class="nav-link">Studio</a></li>
+        <li><a href="/contact.html" class="nav-link nav-link--cta">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="article-page">
+    <article class="container article">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> · <a href="/blog/">Blog</a> · AI PDF Reader &amp; OCR
+      </nav>
+
+      <header class="article-header">
+        <span class="blog-tag">Engineering · OCR · Deterministic AI</span>
+        <h1>AI PDF Reader &amp; OCR for Indian Bank Statements: Why Deterministic Parsing Beats Pure LLMs (2026)</h1>
+        <p class="article-meta">
+          By <strong>Nitesh Kumar Singh</strong> · Senior Python Backend Developer · Creator of StatementIQ ·
+          <time datetime="2026-11-25">November 25, 2026</time>
+          · Updated <time datetime="2026-11-27">November 27, 2026</time>
+        </p>
+      </header>
+
+      <figure class="article-hero-img">
+        <picture>
+          <source type="image/avif" srcset="../assets/blog/ai-pdf-reader-ocr-bank-statements-hero.avif">
+          <source type="image/webp" srcset="../assets/blog/ai-pdf-reader-ocr-bank-statements-hero.webp">
+          <img src="../assets/blog/ai-pdf-reader-ocr-bank-statements-hero.jpg" alt="AI PDF Reader and Tesseract OCR deterministic parsing pipeline versus pure LLMs on Indian bank statements" width="1280" height="720" decoding="async">
+        </picture>
+      </figure>
+
+      <div class="article-content">
+        <div class="article-answer">
+          <p><strong>TL;DR (for borrowers, CAs, and developers):</strong> Think of a bank statement as a cash register, not a story. An <strong>AI PDF reader</strong> must copy every rupee and paise into the right column, then prove the math still balances. A pure chat LLM guesses the next word. Across 40-page Indian statements (SBI, HDFC, ICICI, BOB), that guessing can drop a decimal, shift Debit into Credit, or invent a total. <a href="https://statementiq.in/bank-statement-analysis" rel="noopener noreferrer" target="_blank">StatementIQ bank statement analysis</a> combines deterministic Python parsing with Tesseract OCR and a running-balance check before any FinHealth or ITR output.</p>
+        </div>
+
+        <p class="article-lead">
+          Imagine you hand a 40-page passbook printout to a smart intern and say, “Type every line into Excel.” If they misplace one zero, your loan FOIR or ITR schedule quietly breaks. That is the risk of treating an Indian bank ledger like free-form text for a Large Language Model.
+        </p>
+        <p>
+          An AI PDF reader for money documents has a simpler job description: <strong>read what is printed, keep columns locked, and verify every row with school-level arithmetic</strong>. Semantic AI still helps later—for Hinglish explanations or merchant labels—but it should never be the calculator that decides whether <code>₹4,500.00</code> stayed <code>₹4,500.00</code>.
+        </p>
+
+        <h2>1. Key Engineering &amp; User Takeaway: Pure LLM Guessing vs Deterministic Parsing</h2>
+        <p>
+          A pure LLM reads tokens like a predictive keyboard. On a dense UPI narration, it may “helpfully” shorten a number or slide a blank Debit cell into Credit. Deterministic parsing does the opposite: it locks each word to an X/Y position on the page (like placing stickers on a ruled notebook), then checks:
+        </p>
+        <pre><code>previous_balance + credit − debit == current_balance</code></pre>
+        <p>
+          If the equation fails by even one paisa, the row is flagged before any loan or tax report is generated. Visual 1 shows the same three-line UPI sample on both paths.
+        </p>
+
+        <figure class="article-diagram" role="img" aria-label="Side-by-side comparison of pure LLM extraction versus deterministic StatementIQ parsing on a UPI transaction">
+          <svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <rect width="920" height="420" rx="14" fill="#12121a"/>
+            <text x="460" y="36" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Sample UPI row → two extraction paths</text>
+            <rect x="40" y="52" width="840" height="54" rx="8" fill="#16161f" stroke="rgba(255,255,255,0.1)"/>
+            <text x="60" y="74" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="12">UPI/429183/RAZORPAY/ORDER #9821</text>
+            <text x="60" y="94" fill="#b4b4c8" font-family="ui-monospace,monospace" font-size="12">Debit: 4,500.00 &nbsp;|&nbsp; Balance: 1,20,500.00</text>
+
+            <rect x="40" y="130" width="400" height="250" rx="10" fill="#1a1218" stroke="#f87171"/>
+            <text x="240" y="158" text-anchor="middle" fill="#f87171" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Left: Pure LLM path</text>
+            <text x="60" y="186" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">1. Probabilistic token guessing</text>
+            <text x="60" y="210" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">2. Column shift / dropped decimal</text>
+            <rect x="60" y="226" width="360" height="48" rx="6" fill="#2a1620"/>
+            <text x="80" y="246" fill="#fda4af" font-family="ui-monospace,monospace" font-size="13">Debit read as 450.00</text>
+            <text x="80" y="266" fill="#fda4af" font-family="ui-monospace,monospace" font-size="13">Closing balance drifts</text>
+            <text x="60" y="318" fill="#f87171" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Result: Wrong closing balance</text>
+            <text x="60" y="342" fill="#9494a8" font-family="system-ui,sans-serif" font-size="11">No invariant proof across 800+ rows</text>
+
+            <rect x="480" y="130" width="400" height="250" rx="10" fill="#101a18" stroke="#34d399"/>
+            <text x="680" y="158" text-anchor="middle" fill="#34d399" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Right: Deterministic engine</text>
+            <text x="500" y="186" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">1. X/Y coordinate column lock</text>
+            <text x="500" y="210" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">2. Running balance check</text>
+            <rect x="500" y="226" width="360" height="48" rx="6" fill="#12241f"/>
+            <text x="520" y="246" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="12">prev + credit − debit == curr</text>
+            <text x="520" y="266" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="12">Debit stays 4,500.00</text>
+            <text x="500" y="318" fill="#34d399" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Result: 100% paise-accurate ledger</text>
+            <text x="500" y="342" fill="#9494a8" font-family="system-ui,sans-serif" font-size="11">AI used later for meaning, not math</text>
+          </svg>
+          <figcaption>Visual 1 — Same UPI sample: pure LLM guessing can drop a decimal; StatementIQ’s deterministic path locks columns and verifies balance math.</figcaption>
+        </figure>
+
+        <p>
+          For bank-by-bank layout quirks (SBI vs HDFC vs ICICI vs BOB), see the companion guide
+          <a href="how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">how Indian bank statement analysis works</a>.
+          For a beginner walkthrough of OCR vs native PDF text, see
+          <a href="how-ai-reads-pdf-documents.html">how AI reads PDF documents</a>.
+        </p>
+
+        <h2>2. Native vs Scanned Bank PDFs: How Tesseract OCR Reads Difficult Statements</h2>
+        <p>
+          In simple words: a <strong>native vector PDF</strong> from net banking is like a Word file—you can select text with your mouse. A <strong>scanned or phone-photo PDF</strong> is like a photograph of the passbook—there is no selectable text until OCR turns pixels into letters.
+        </p>
+        <p>
+          StatementIQ’s AI PDF reader checks character density on each page, then routes the page into one of two deterministic pipelines. Both paths meet again at the running-balance gate.
+        </p>
+
+        <figure class="article-diagram" role="img" aria-label="Dual pipeline flowchart for native PDF parsing and Tesseract OCR on scanned bank statements">
+          <svg viewBox="0 0 920 520" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <rect width="920" height="520" rx="14" fill="#12121a"/>
+            <text x="460" y="32" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="15" font-weight="700">Dual-pipeline AI PDF reader &amp; Tesseract OCR</text>
+
+            <rect x="310" y="48" width="300" height="40" rx="8" fill="#16161f" stroke="#818cf8"/>
+            <text x="460" y="73" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="13">Uploaded Bank PDF</text>
+
+            <line x1="460" y1="88" x2="460" y2="112" stroke="#6366f1" stroke-width="2"/>
+            <rect x="280" y="112" width="360" height="40" rx="8" fill="#16161f" stroke="#22d3ee"/>
+            <text x="460" y="137" text-anchor="middle" fill="#22d3ee" font-family="system-ui,sans-serif" font-size="13">Page Character Density Check</text>
+
+            <line x1="340" y1="152" x2="200" y2="190" stroke="#6366f1" stroke-width="2"/>
+            <line x1="580" y1="152" x2="720" y2="190" stroke="#6366f1" stroke-width="2"/>
+
+            <rect x="40" y="190" width="320" height="170" rx="10" fill="#101820" stroke="#22d3ee"/>
+            <text x="200" y="216" text-anchor="middle" fill="#22d3ee" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Branch A · Native Digital PDF</text>
+            <text x="60" y="246" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">X-coordinate column lock</text>
+            <text x="60" y="270" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">Date / Narration / Debit / Credit / Bal</text>
+            <text x="60" y="294" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">Multi-line narration stitching</text>
+            <text x="60" y="318" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">Across page breaks</text>
+            <text x="60" y="342" fill="#9494a8" font-family="system-ui,sans-serif" font-size="11">Selectable vector glyphs</text>
+
+            <rect x="560" y="190" width="320" height="170" rx="10" fill="#1a1420" stroke="#a78bfa"/>
+            <text x="720" y="216" text-anchor="middle" fill="#a78bfa" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Branch B · Scanned / Photo PDF</text>
+            <text x="580" y="246" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">300 DPI grayscale render</text>
+            <text x="580" y="270" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">Thresholding + deskew</text>
+            <text x="580" y="294" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">Tesseract OCR bounding boxes</text>
+            <text x="580" y="318" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="12">Y-cluster rows → columns</text>
+            <text x="580" y="342" fill="#9494a8" font-family="system-ui,sans-serif" font-size="11">Layout-preserving OCR</text>
+
+            <line x1="200" y1="360" x2="460" y2="392" stroke="#34d399" stroke-width="2"/>
+            <line x1="720" y1="360" x2="460" y2="392" stroke="#34d399" stroke-width="2"/>
+            <rect x="250" y="392" width="420" height="40" rx="8" fill="#12241f" stroke="#34d399"/>
+            <text x="460" y="417" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Running Balance Math Verification</text>
+            <line x1="460" y1="432" x2="460" y2="456" stroke="#34d399" stroke-width="2"/>
+            <rect x="230" y="456" width="460" height="40" rx="8" fill="#16161f" stroke="rgba(255,255,255,0.12)"/>
+            <text x="460" y="481" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="13">Excel + FinHealth + CAM / FOIR Output</text>
+          </svg>
+          <figcaption>Visual 2 — Native pages lock columns by X-coordinate; scanned pages go through 300 DPI cleanup + Tesseract boxes; both must pass balance math before exports.</figcaption>
+        </figure>
+
+        <h3>Native vector PDFs</h3>
+        <p>
+          Instead of reading the page as one messy paragraph, the parser inspects every token’s bounding box <code>(x0, y0, x1, y1)</code>. Header discovery maps horizontal ranges for Date, Narration, Debit, Credit, and Balance. Long UPI/NEFT lines that wrap—or break across a page—are stitched with a date-anchored buffer so the debit amount never floats onto the next narration.
+        </p>
+
+        <h3>Scanned / photo PDFs</h3>
+        <ol>
+          <li><strong>300 DPI rendering</strong> so commas and decimal dots stay sharp.</li>
+          <li><strong>Grayscale</strong> to drop coloured watermarks and letterhead noise.</li>
+          <li><strong>Adaptive thresholding</strong> for faded branch prints.</li>
+          <li><strong>Deskew</strong> for tilted mobile photos.</li>
+          <li><strong>Tesseract OCR</strong> with layout preservation → word boxes → row clustering.</li>
+        </ol>
+
+        <p>Conceptual page router (no proprietary rules—just the density idea):</p>
+        <pre><code>def extract_page_tokens(page, min_native_chars=80, min_ocr_conf=65):
+    native = page.extract_words()
+    if sum(len(w["text"]) for w in native) &gt;= min_native_chars:
+        return native, "native"
+    image = preprocess_for_ocr(page.to_image(dpi=300))  # gray + threshold + deskew
+    tokens, avg_conf = run_tesseract_with_boxes(image)
+    if avg_conf &lt; min_ocr_conf:
+        raise LowConfidenceScanError("Rescan or upload original digital PDF")
+    return tokens, "ocr"</code></pre>
+
+        <h2>3. Deterministic Verification vs Pure LLMs for Loans &amp; ITR</h2>
+        <p>
+          Underwriters and CAs do not need “mostly right.” They need a ledger that still adds up after 800 UPI rows. The invariant is the same one every school passbook taught:
+        </p>
+        <pre><code>prev_balance + credit − debit == curr_balance</code></pre>
+
+        <figure class="article-diagram" role="img" aria-label="Running balance invariant check shown as three ledger rows with PASS marks">
+          <svg viewBox="0 0 920 300" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <rect width="920" height="300" rx="14" fill="#12121a"/>
+            <text x="460" y="34" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="15" font-weight="700">Running balance invariant — visual ledger card</text>
+            <text x="460" y="56" text-anchor="middle" fill="#9494a8" font-family="ui-monospace,monospace" font-size="12">prev + credit − debit == curr</text>
+
+            <rect x="60" y="80" width="800" height="48" rx="8" fill="#16161f" stroke="rgba(255,255,255,0.1)"/>
+            <text x="80" y="110" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="14">Opening balance</text>
+            <text x="700" y="110" text-anchor="end" fill="#e8e8ed" font-family="ui-monospace,monospace" font-size="14">₹50,000.00</text>
+
+            <rect x="60" y="144" width="800" height="56" rx="8" fill="#12241f" stroke="#34d399"/>
+            <text x="80" y="168" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="14">+ ₹35,000.00 Salary credit</text>
+            <text x="80" y="188" fill="#9494a8" font-family="system-ui,sans-serif" font-size="12">50,000.00 + 35,000.00 − 0.00 = 85,000.00</text>
+            <text x="820" y="176" text-anchor="end" fill="#34d399" font-family="system-ui,sans-serif" font-size="14" font-weight="700">PASS</text>
+
+            <rect x="60" y="216" width="800" height="56" rx="8" fill="#12241f" stroke="#34d399"/>
+            <text x="80" y="240" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="14">− ₹12,450.00 NACH EMI debit</text>
+            <text x="80" y="260" fill="#9494a8" font-family="system-ui,sans-serif" font-size="12">85,000.00 + 0.00 − 12,450.00 = 72,550.00</text>
+            <text x="820" y="248" text-anchor="end" fill="#34d399" font-family="system-ui,sans-serif" font-size="14" font-weight="700">PASS</text>
+          </svg>
+          <figcaption>Visual 3 — If OCR misreads ₹12,450.00 as ₹1,245.00, the balance check fails immediately and the row is rejected or flagged.</figcaption>
+        </figure>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Pure LLM Extraction</th>
+                <th>Deterministic Parser + Tesseract OCR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>How it “reads”</strong></td>
+                <td>Predicts likely next tokens from prose-like context</td>
+                <td>Locks tokens to page coordinates or OCR bounding boxes</td>
+              </tr>
+              <tr>
+                <td><strong>Column stability</strong></td>
+                <td>Blank Debit/Credit cells often cause shifts</td>
+                <td>X-range map keeps amounts in Debit vs Credit</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-page UPI wrap</strong></td>
+                <td>Easy to drop continuation lines</td>
+                <td>Date-anchored stitching across page breaks</td>
+              </tr>
+              <tr>
+                <td><strong>Math proof</strong></td>
+                <td>No hard accounting invariant</td>
+                <td><code>prev + credit − debit == curr</code> on every row</td>
+              </tr>
+              <tr>
+                <td><strong>Best use of AI</strong></td>
+                <td>Doing the ledger itself (risky)</td>
+                <td>Explain narrations / insights after ledger reconciles</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Once the ledger reconciles to the last paisa, the same clean table powers:</p>
+        <ul>
+          <li><strong>Personal FinHealth</strong> — cash-flow diagnostics via the <a href="https://statementiq.in/check-health" rel="noopener noreferrer" target="_blank">StatementIQ FinHealth check</a>.</li>
+          <li><strong>EOD Average Bank Balance (EOD ABB)</strong> — true day-end balances, including zero-transaction days.</li>
+          <li><strong>NACH / EMI detection</strong> — recurring mandates and bounce patterns.</li>
+          <li><strong>B2B CAM / FOIR audits</strong> — underwriting packs through <a href="https://statementiq.in/services" rel="noopener noreferrer" target="_blank">StatementIQ CAM and FOIR audit</a> workflows, plus ITR-ready Excel for CAs.</li>
+        </ul>
+
+        <h2>4. 30-Second Workflow &amp; CTA</h2>
+        <ol>
+          <li><strong>Export</strong> a 3-, 6-, or 12-month PDF/Excel from net banking (native digital PDFs are cleanest; scans go through OCR automatically).</li>
+          <li><strong>Upload</strong> on the <a href="https://statementiq.in/guest-upload" rel="noopener noreferrer" target="_blank">free instant preview on StatementIQ</a> — no sign-in for the mini preview. For password PDFs, enter only the document open password (decrypted in memory over HTTPS).</li>
+          <li><strong>Review</strong> FinHealth preview (balances, EOD trend, EMI flags). Files auto-delete after 7 days. Unlock the full Excel + PDF audit report starting at ₹99 when you need the complete pack.</li>
+        </ol>
+
+        <div class="article-cta">
+          <p><strong>Try deterministic bank PDF reading + OCR in 30 seconds.</strong><br>Encrypted HTTPS, in-memory password unlock, 7-day auto-deletion, full Excel + PDF audit from ₹99.</p>
+          <a href="https://statementiq.in/guest-upload" class="btn btn--primary" rel="noopener noreferrer" target="_blank">Try Free Instant Preview →</a>
+          <a href="https://statementiq.in/bank-statement-analysis" class="btn btn--ghost" rel="noopener noreferrer" target="_blank">Bank statement analysis</a>
+        </div>
+
+        <h2>5. Frequently Asked Questions</h2>
+
+        <h3>How does an AI PDF reader extract text from scanned bank statements?</h3>
+        <p>
+          When a page lacks selectable vector text, the AI PDF reader renders it at 300 DPI, applies grayscale conversion, adaptive thresholding, and deskewing, and runs Tesseract OCR with layout preservation to capture word bounding boxes. It then clusters words by row coordinates into Date, Narration, Debit, Credit, and Balance columns and checks the running balance before accepting the ledger.
+        </p>
+
+        <h3>Why shouldn't pure LLMs be used alone to parse bank statement tables?</h3>
+        <p>
+          Pure LLMs predict tokens probabilistically rather than verifying accounting invariants. Across a 40-page Indian bank statement with 800+ rows, an LLM can shift a debit into a credit column, drop a decimal point, skip wrapped UPI narrations across page breaks, or hallucinate monthly totals. Deterministic Python parsing plus balance-invariant checks eliminate those math errors.
+        </p>
+
+        <h3>Is it safe to upload password-protected Indian bank statement PDFs?</h3>
+        <p>
+          Yes. StatementIQ never asks for your net banking user ID, login password, ATM PIN, or SMS OTP—only the PDF open password needed to decrypt the document in memory. All uploaded files are transmitted and processed over encrypted HTTPS connections and automatically deleted after 7 days.
+        </p>
+
+        <p class="article-disclosure">
+          <strong>Disclosure:</strong> StatementIQ is built and maintained by Nitesh Kumar Singh.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Nitesh Kumar Singh · <a href="https://nkscoder.in">nkscoder.in</a> · <a href="https://statementiq.in/" rel="noopener noreferrer" target="_blank">statementiq.in</a></p>
+      <div class="footer-links">
+        <a href="/blog/">← Back to Blog</a>
+        <a href="/login/">Studio</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>

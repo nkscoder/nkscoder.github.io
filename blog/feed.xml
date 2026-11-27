@@ -8,6 +8,13 @@
     <lastBuildDate>Wed, 25 Nov 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://nkscoder.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>AI PDF Reader &amp; OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)</title>
+      <link>https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html</link>
+      <guid isPermaLink="true">https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0530</pubDate>
+      <description>Discover how an AI PDF reader and OCR pipeline extracts accurate text from Indian bank statements (SBI, HDFC, ICICI, BOB) without LLM math hallucinations—powering StatementIQ FinHealth checks and ITR exports.</description>
+    </item>
+    <item>
       <title>How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI &amp; BOB PDFs (2026)</title>
       <link>https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html</link>
       <guid isPermaLink="true">https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html</guid>
