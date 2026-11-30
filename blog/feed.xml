@@ -5,8 +5,15 @@
     <link>https://nkscoder.in/blog/</link>
     <description>NKSCoder blog by Nitesh Kumar Singh — Nitesh, niteshkumar, niteshkumarsingh, NKS Coder, NKS, NKS AI, coder — AI developer, Python coder. Ollama AI, LLM guides, Django fintech &amp; backend case studies at nkscoder.in.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0530</lastBuildDate>
     <atom:link href="https://nkscoder.in/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Convert Indian Bank Statement PDF to Excel for ITR &amp; Loans: EOD ABB &amp; FOIR Guide (2026)</title>
+      <link>https://nkscoder.in/blog/convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html</link>
+      <guid isPermaLink="true">https://nkscoder.in/blog/convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0530</pubDate>
+      <description>Learn how to convert Indian bank statement PDFs (SBI, HDFC, ICICI, BOB) into audit-ready Excel workbooks for ITR filing and loan underwriting—automating UPI narration cleanup, EOD ABB, and FOIR checks with StatementIQ.</description>
+    </item>
     <item>
       <title>AI PDF Reader &amp; OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)</title>
       <link>https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html</link>

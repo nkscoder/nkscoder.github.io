@@ -188,23 +188,23 @@
 
       <div class="article-content">
         <div class="article-answer">
-          <p><strong>TL;DR (for borrowers, CAs, and developers):</strong> Think of a bank statement as a cash register, not a story. An <strong>AI PDF reader</strong> must copy every rupee and paise into the right column, then prove the math still balances. A pure chat LLM guesses the next word. Across 40-page Indian statements (SBI, HDFC, ICICI, BOB), that guessing can drop a decimal, shift Debit into Credit, or invent a total. <a href="https://statementiq.in/bank-statement-analysis" rel="noopener noreferrer" target="_blank">StatementIQ bank statement analysis</a> combines deterministic Python parsing with Tesseract OCR and a running-balance check before any FinHealth or ITR output.</p>
+          <p><strong>TL;DR (for borrowers, CAs, and developers):</strong> A bank statement isn't a story. It's a cash register. Every rupee and paise has to land in the right column, and the running balance has to tally. A pure chat LLM just guesses the next token. Across a 40-page SBI, HDFC, ICICI, or BOB PDF, one slip drops a decimal on a <code>₹1,45,000.00</code> NEFT credit or pushes a blank Debit into Credit. That's why <a href="https://statementiq.in/bank-statement-analysis" rel="noopener noreferrer" target="_blank">StatementIQ bank statement analysis</a> pairs deterministic Python parsing with Tesseract OCR and a hard balance check before any FinHealth score or ITR export is built.</p>
         </div>
 
         <p class="article-lead">
-          Imagine you hand a 40-page passbook printout to a smart intern and say, “Type every line into Excel.” If they misplace one zero, your loan FOIR or ITR schedule quietly breaks. That is the risk of treating an Indian bank ledger like free-form text for a Large Language Model.
+          Imagine handing a 40-page passbook printout to a smart intern and saying, “Type every row into Excel.” If they drop a single zero on page 27, your home-loan FOIR or ITR schedule quietly breaks. No warning. Just wrong numbers.
         </p>
         <p>
-          An AI PDF reader for money documents has a simpler job description: <strong>read what is printed, keep columns locked, and verify every row with school-level arithmetic</strong>. Semantic AI still helps later—for Hinglish explanations or merchant labels—but it should never be the calculator that decides whether <code>₹4,500.00</code> stayed <code>₹4,500.00</code>.
+          That's the exact risk when you feed an Indian bank ledger into a pure LLM as raw text. An AI PDF reader for money files has a much blunter job: <strong>read what's actually printed, keep the columns locked, and prove every row with basic math</strong>. Semantic AI still helps later—for Hinglish explanations or cleaning up messy merchant names—but it shouldn't be the calculator deciding whether <code>₹1,45,000.00</code> stayed <code>₹1,45,000.00</code>.
         </p>
 
         <h2>1. Key Engineering &amp; User Takeaway: Pure LLM Guessing vs Deterministic Parsing</h2>
         <p>
-          A pure LLM reads tokens like a predictive keyboard. On a dense UPI narration, it may “helpfully” shorten a number or slide a blank Debit cell into Credit. Deterministic parsing does the opposite: it locks each word to an X/Y position on the page (like placing stickers on a ruled notebook), then checks:
+          A pure LLM works like predictive autocomplete. Hand it a dense four-line PhonePe or Razorpay UPI narration, and it'll occasionally drop a digit or slide an amount across an empty Debit/Credit cell. Deterministic parsing doesn't guess. It pins every word to its X/Y coordinate on the page—like cells in a ruled notebook—and runs one check on every row:
         </p>
         <pre><code>previous_balance + credit − debit == current_balance</code></pre>
         <p>
-          If the equation fails by even one paisa, the row is flagged before any loan or tax report is generated. Visual 1 shows the same three-line UPI sample on both paths.
+          Even one paisa off? The row gets flagged immediately—before any loan CAM sheet or tax workbook goes out. Visual 1 shows the same three-line UPI entry on both paths.
         </p>
 
         <figure class="article-diagram" role="img" aria-label="Side-by-side comparison of pure LLM extraction versus deterministic StatementIQ parsing on a UPI transaction">
@@ -235,22 +235,24 @@
             <text x="500" y="318" fill="#34d399" font-family="system-ui,sans-serif" font-size="13" font-weight="700">Result: 100% paise-accurate ledger</text>
             <text x="500" y="342" fill="#9494a8" font-family="system-ui,sans-serif" font-size="11">AI used later for meaning, not math</text>
           </svg>
-          <figcaption>Visual 1 — Same UPI sample: pure LLM guessing can drop a decimal; StatementIQ’s deterministic path locks columns and verifies balance math.</figcaption>
+          <figcaption>Visual 1 — Same UPI row, two paths. Pure LLM guessing can drop a decimal; StatementIQ locks column coordinates and proves the balance math.</figcaption>
         </figure>
 
         <p>
-          For bank-by-bank layout quirks (SBI vs HDFC vs ICICI vs BOB), see the companion guide
+          For bank-by-bank layout quirks (SBI vs HDFC vs ICICI vs BOB), check out the companion guide
           <a href="how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">how Indian bank statement analysis works</a>.
-          For a beginner walkthrough of OCR vs native PDF text, see
+          Looking to turn that verified ledger into a 3-sheet ITR or loan workbook? See
+          <a href="convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html">how to convert an Indian bank statement PDF to Excel for ITR and loan underwriting</a>.
+          If you want a plain-English walkthrough of OCR vs native PDF text first, read
           <a href="how-ai-reads-pdf-documents.html">how AI reads PDF documents</a>.
         </p>
 
         <h2>2. Native vs Scanned Bank PDFs: How Tesseract OCR Reads Difficult Statements</h2>
         <p>
-          In simple words: a <strong>native vector PDF</strong> from net banking is like a Word file—you can select text with your mouse. A <strong>scanned or phone-photo PDF</strong> is like a photograph of the passbook—there is no selectable text until OCR turns pixels into letters.
+          Here's the first split every Indian parser runs into. A <strong>native vector PDF</strong> from HDFC NetBanking or SBI YONO works like a Word file—you can select a UTR number with your mouse. A <strong>scanned or branch-stamped PDF</strong> (still common with BOB, PNB, and cooperative banks) is just a flat photo. No selectable text. Just pixels until OCR reads them.
         </p>
         <p>
-          StatementIQ’s AI PDF reader checks character density on each page, then routes the page into one of two deterministic pipelines. Both paths meet again at the running-balance gate.
+          StatementIQ's AI PDF reader checks character density on each page first, then sends the page down the right lane. Native or scanned, both lanes still meet at the running-balance gate.
         </p>
 
         <figure class="article-diagram" role="img" aria-label="Dual pipeline flowchart for native PDF parsing and Tesseract OCR on scanned bank statements">
@@ -292,24 +294,24 @@
             <rect x="230" y="456" width="460" height="40" rx="8" fill="#16161f" stroke="rgba(255,255,255,0.12)"/>
             <text x="460" y="481" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="13">Excel + FinHealth + CAM / FOIR Output</text>
           </svg>
-          <figcaption>Visual 2 — Native pages lock columns by X-coordinate; scanned pages go through 300 DPI cleanup + Tesseract boxes; both must pass balance math before exports.</figcaption>
+          <figcaption>Visual 2 — Native pages lock columns by X-coordinate; scans go through 300 DPI cleanup and Tesseract boxes. Both must clear balance math before export.</figcaption>
         </figure>
 
         <h3>Native vector PDFs</h3>
         <p>
-          Instead of reading the page as one messy paragraph, the parser inspects every token’s bounding box <code>(x0, y0, x1, y1)</code>. Header discovery maps horizontal ranges for Date, Narration, Debit, Credit, and Balance. Long UPI/NEFT lines that wrap—or break across a page—are stitched with a date-anchored buffer so the debit amount never floats onto the next narration.
+          We don't read a page as one long string—that scrambles multi-column numbers right away. The parser checks every token's <code>(x0, y0, x1, y1)</code> box instead. Header discovery maps horizontal X-ranges for Date, Narration, Debit, Credit, and Balance. When a multi-line UPI or NEFT narration wraps across three lines—or breaks right across a PDF page boundary—a date-anchored buffer stitches those continuation lines onto the active row. The debit amount never floats onto the next entry.
         </p>
 
         <h3>Scanned / photo PDFs</h3>
         <ol>
-          <li><strong>300 DPI rendering</strong> so commas and decimal dots stay sharp.</li>
-          <li><strong>Grayscale</strong> to drop coloured watermarks and letterhead noise.</li>
-          <li><strong>Adaptive thresholding</strong> for faded branch prints.</li>
-          <li><strong>Deskew</strong> for tilted mobile photos.</li>
-          <li><strong>Tesseract OCR</strong> with layout preservation → word boxes → row clustering.</li>
+          <li><strong>300 DPI rendering</strong> so commas in <code>₹1,45,000.00</code> and tiny decimal dots don't blur into one another.</li>
+          <li><strong>Grayscale conversion</strong> to drop coloured bank watermarks, branch stamps, and shaded header bars.</li>
+          <li><strong>Adaptive thresholding</strong> so uneven lighting and faded dot-matrix print become crisp black-on-white text.</li>
+          <li><strong>Deskewing</strong> to straighten tilted mobile-camera passbook photos.</li>
+          <li><strong>Tesseract OCR</strong> with layout preservation → word boxes → Y-coordinate row clustering.</li>
         </ol>
 
-        <p>Conceptual page router (no proprietary rules—just the density idea):</p>
+        <p>Here's a stripped-down look at the page router (just the density and confidence gate):</p>
         <pre><code>def extract_page_tokens(page, min_native_chars=80, min_ocr_conf=65):
     native = page.extract_words()
     if sum(len(w["text"]) for w in native) &gt;= min_native_chars:
@@ -322,7 +324,7 @@
 
         <h2>3. Deterministic Verification vs Pure LLMs for Loans &amp; ITR</h2>
         <p>
-          Underwriters and CAs do not need “mostly right.” They need a ledger that still adds up after 800 UPI rows. The invariant is the same one every school passbook taught:
+          Underwriters and CAs don't want “mostly right.” Even 99% row accuracy leaves 8 broken entries in an 800-row annual statement. The whole ledger has to pass one rule from line one to the last:
         </p>
         <pre><code>prev_balance + credit − debit == curr_balance</code></pre>
 
@@ -346,7 +348,7 @@
             <text x="80" y="260" fill="#9494a8" font-family="system-ui,sans-serif" font-size="12">85,000.00 + 0.00 − 12,450.00 = 72,550.00</text>
             <text x="820" y="248" text-anchor="end" fill="#34d399" font-family="system-ui,sans-serif" font-size="14" font-weight="700">PASS</text>
           </svg>
-          <figcaption>Visual 3 — If OCR misreads ₹12,450.00 as ₹1,245.00, the balance check fails immediately and the row is rejected or flagged.</figcaption>
+          <figcaption>Visual 3 — If OCR slips on ₹12,450.00 and reads ₹1,245.00, the balance check fails on the spot and flags the row.</figcaption>
         </figure>
 
         <div class="article-table-wrap">
@@ -361,17 +363,17 @@
             <tbody>
               <tr>
                 <td><strong>How it “reads”</strong></td>
-                <td>Predicts likely next tokens from prose-like context</td>
+                <td>Guesses likely next tokens from flat text</td>
                 <td>Locks tokens to page coordinates or OCR bounding boxes</td>
               </tr>
               <tr>
                 <td><strong>Column stability</strong></td>
-                <td>Blank Debit/Credit cells often cause shifts</td>
-                <td>X-range map keeps amounts in Debit vs Credit</td>
+                <td>Blank Debit/Credit cells often cause column shifts</td>
+                <td>X-range map keeps amounts pinned to Debit vs Credit</td>
               </tr>
               <tr>
                 <td><strong>Multi-page UPI wrap</strong></td>
-                <td>Easy to drop continuation lines</td>
+                <td>Easy to drop wrapped continuation lines</td>
                 <td>Date-anchored stitching across page breaks</td>
               </tr>
               <tr>
@@ -381,30 +383,30 @@
               </tr>
               <tr>
                 <td><strong>Best use of AI</strong></td>
-                <td>Doing the ledger itself (risky)</td>
-                <td>Explain narrations / insights after ledger reconciles</td>
+                <td>Doing the ledger math itself (risky)</td>
+                <td>Explain narrations / insights after the ledger balances</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p>Once the ledger reconciles to the last paisa, the same clean table powers:</p>
+        <p>Once every rupee reconciles to the closing balance, that single clean table powers everything downstream:</p>
         <ul>
           <li><strong>Personal FinHealth</strong> — cash-flow diagnostics via the <a href="https://statementiq.in/check-health" rel="noopener noreferrer" target="_blank">StatementIQ FinHealth check</a>.</li>
-          <li><strong>EOD Average Bank Balance (EOD ABB)</strong> — true day-end balances, including zero-transaction days.</li>
-          <li><strong>NACH / EMI detection</strong> — recurring mandates and bounce patterns.</li>
-          <li><strong>B2B CAM / FOIR audits</strong> — underwriting packs through <a href="https://statementiq.in/services" rel="noopener noreferrer" target="_blank">StatementIQ CAM and FOIR audit</a> workflows, plus ITR-ready Excel for CAs.</li>
+          <li><strong>EOD Average Bank Balance (EOD ABB)</strong> — real day-end liquidity across all 30 days, instead of a distorted row average skewed by 1st-of-the-month salary credits and 15 tiny UPI debits before rent clears.</li>
+          <li><strong>NACH / EMI detection</strong> — recurring loan mandates, NBFC auto-debits, and cheque or ECS bounce penalties.</li>
+          <li><strong>B2B CAM / FOIR audits</strong> — underwriter-ready packs through <a href="https://statementiq.in/services" rel="noopener noreferrer" target="_blank">StatementIQ CAM and FOIR audit</a> workflows, plus ITR-ready Excel sheets for CAs.</li>
         </ul>
 
         <h2>4. 30-Second Workflow &amp; CTA</h2>
         <ol>
-          <li><strong>Export</strong> a 3-, 6-, or 12-month PDF/Excel from net banking (native digital PDFs are cleanest; scans go through OCR automatically).</li>
-          <li><strong>Upload</strong> on the <a href="https://statementiq.in/guest-upload" rel="noopener noreferrer" target="_blank">free instant preview on StatementIQ</a> — no sign-in for the mini preview. For password PDFs, enter only the document open password (decrypted in memory over HTTPS).</li>
-          <li><strong>Review</strong> FinHealth preview (balances, EOD trend, EMI flags). Files auto-delete after 7 days. Unlock the full Excel + PDF audit report starting at ₹99 when you need the complete pack.</li>
+          <li><strong>Export</strong> your 3-, 6-, or 12-month PDF or Excel file from net banking. Native digital PDFs give the cleanest run; scanned passbooks go through OCR automatically.</li>
+          <li><strong>Upload</strong> on the <a href="https://statementiq.in/guest-upload" rel="noopener noreferrer" target="_blank">free instant preview on StatementIQ</a>—you don't need to sign in for the mini preview. Got a PAN+DOB or Customer ID locked PDF? Enter only the document open password; it's decrypted in memory over HTTPS.</li>
+          <li><strong>Review</strong> your FinHealth preview (opening/closing balances, EOD trend, EMI flags). Uploaded files auto-delete after 7 days. If you want the full reconciled Excel + PDF audit pack for your CA or loan file, you can unlock it starting at ₹99.</li>
         </ol>
 
         <div class="article-cta">
-          <p><strong>Try deterministic bank PDF reading + OCR in 30 seconds.</strong><br>Encrypted HTTPS, in-memory password unlock, 7-day auto-deletion, full Excel + PDF audit from ₹99.</p>
+          <p><strong>Test deterministic bank PDF reading + OCR in 30 seconds.</strong><br>No sign-in for the preview. Encrypted HTTPS, in-memory PAN+DOB PDF unlock, 7-day auto-deletion, and full Excel + PDF audits from ₹99.</p>
           <a href="https://statementiq.in/guest-upload" class="btn btn--primary" rel="noopener noreferrer" target="_blank">Try Free Instant Preview →</a>
           <a href="https://statementiq.in/bank-statement-analysis" class="btn btn--ghost" rel="noopener noreferrer" target="_blank">Bank statement analysis</a>
         </div>
