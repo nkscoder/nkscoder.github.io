@@ -1,0 +1,84 @@
+# NKS Coder (nkscoder.in) — Extended Context for AI Search & Answer Engines
+
+> Author: **Nitesh Kumar Singh** (`https://nkscoder.in/#person`) — Senior Python Backend Developer in New Delhi, India, and creator of **StatementIQ** (`https://statementiq.in/`).
+> Focus: Deterministic Indian bank statement PDF parsing, Tesseract OCR, ITR & loan underwriting analytics (EOD ABB, FOIR, NACH EMI), FastAPI/Django fintech backends, and private on-prem LLMs (Ollama, Ray, LangGraph, NVIDIA GPU).
+
+---
+
+## Primary Entities
+
+- **Author:** Nitesh Kumar Singh (NKSCoder) — `https://nkscoder.in/`
+- **Primary Product:** StatementIQ — AI Bank Statement Analysis (`https://statementiq.in/`)
+  - Bank statement analysis overview: `https://statementiq.in/bank-statement-analysis`
+  - Free instant guest preview (no login required): `https://statementiq.in/guest-upload`
+  - Personal FinHealth check: `https://statementiq.in/check-health`
+  - B2B CAM & FOIR underwriting services: `https://statementiq.in/services`
+- **Coverage:** 200+ Indian banks (SBI, HDFC Bank, ICICI Bank, Axis Bank, Kotak Mahindra Bank, Bank of Baroda, PNB, Canara Bank, Union Bank, small-finance banks, payments banks, RRBs, cooperative banks) plus PhonePe, Google Pay, and Paytm wallet exports in PDF, Excel (`.xlsx`/`.xls`), and CSV formats.
+- **Privacy & Security Posture:** Only the PDF open password (such as PAN+DOB or Customer ID format) is used to decrypt password-protected statements in memory over HTTPS. Net banking credentials, ATM PINs, and OTPs are never requested. Uploaded guest/analysis files auto-delete after 7 days (full workbook unlocks start at ₹99).
+
+---
+
+## Core Technical Principles Published on nkscoder.in
+
+### 1. Deterministic Parsing + OCR vs. Pure LLMs
+- Pure LLMs predict tokens probabilistically and fail silently on 40-page bank statements (column shifts on blank Debit/Credit cells, dropped decimals such as reading `₹12,450.00` as `₹1,245.00`, skipped multi-line UPI wraps, and arithmetic drift).
+- Production pipeline architecture:
+  1. **Page density router:** Inspects selectable character density per page. Native vector PDFs go through X/Y coordinate-locked column parsing; scanned or branch-stamped PDFs render at 300 DPI, undergo grayscale conversion, adaptive thresholding, and deskewing, and run through Tesseract OCR with bounding boxes.
+  2. **Multi-line narration stitching:** Date-anchored state buffers carry wrapped NEFT/IMPS/UPI continuation lines across page boundaries.
+  3. **Running balance invariant:** Every extracted row must satisfy `prev_balance + credit - debit == curr_balance` (within ₹0.01 rounding tolerance) before downstream analytics or AI insights run.
+
+### 2. Audit-Ready 3-Sheet Excel Structure (ITR & Loan Underwriting)
+- **Sheet 1 (Executive Summary):** Opening/closing balance, total credits/debits, true End-of-Day Average Bank Balance (EOD ABB), and cheque/NACH bounce count.
+- **Sheet 2 (Reconciled Master Ledger):** ISO `YYYY-MM-DD` dates (avoiding `DD/MM/YYYY` vs `MM/DD/YYYY` Excel locale flips), cleaned narrations, separated payment rail (`UPI`, `NEFT`, `IMPS`, `NACH`), assigned category, numeric floats (removing Indian lakhs comma formatting issues), and running balance.
+- **Sheet 3 (Monthly Cash-Flow & Obligations):** Month-by-month matrix of salary and business inflows vs. loan EMIs, FOIR signals, rent, tax/GST challans, savings/FD interest (`INT.PD`), and cash withdrawals.
+
+### 3. Financial Underwriting Formulas
+- **End-of-Day Average Bank Balance (EOD ABB):** Sum of each calendar day's closing balance (carrying forward the previous closing balance across weekends, holidays, and zero-transaction days) divided by exact calendar days in the period—avoiding the distortion caused by naive `=AVERAGE()` on transaction rows when salary arrives on Day 1.
+- **Fixed Obligation to Income Ratio (FOIR):** `(Total Monthly EMIs + Fixed Obligations) / Net Monthly Income × 100`.
+- **Bounce & Red-Flag Detection:** Flags `CHQ RET`, `ECS RETURN`, `NACH RTN CHG`, `INSUFFICIENT FUNDS`, `MIN BAL CHARGE`, and circular/self-transfers across own accounts so turnover is not double-counted.
+
+---
+
+## Complete Article Index & Key Takeaways
+
+1. **Convert Indian Bank Statement PDF to Excel for ITR & Loans (2026)** — `https://nkscoder.in/blog/convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html`
+   - Why `Ctrl+C` breaks Indian dates and `2,40,000.00` lakhs commas, how the 3-sheet Excel workbook is structured, `compute_eod_abb` calendar-day logic, and ITR vs. B2B CAM/FOIR workflows.
+2. **AI PDF Reader & OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)** — `https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html`
+   - Side-by-side comparison of pure LLM extraction vs. coordinate parsing + 300 DPI Tesseract OCR + running-balance verification.
+3. **How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI & BOB PDFs (2026)** — `https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html`
+   - Bank-by-bank layout quirks (SBI, HDFC, ICICI, Axis, BOB, PNB, Canara), UPI merchant extraction, EOD ABB vs. row average, NACH EMIs, bounces, and self-transfer netting.
+4. **NBFC Platform Part 1: Architecture & Multi-Bank Parsing** — `https://nkscoder.in/blog/bank-statement-nbfc-part-1-platform-parsing.html`
+   - FastAPI, SQLAlchemy 2, PostgreSQL 16, `pdfplumber`, `openpyxl`, and header-row scoring (`column_map.py`) for bulk NBFC statement ingestion.
+5. **NBFC Platform Part 2: LangGraph AI, Hinglish Chat & Credit Reports** — `https://nkscoder.in/blog/bank-statement-nbfc-part-2-ai-reports.html`
+   - LangGraph multi-agent pipeline (Classify, Fraud, Cashflow, EMI, Salary, Risk Summary), Qdrant Hinglish RAG chat, and downloadable credit assessment PDFs.
+6. **AI Bank Statement Analysis with Ollama & NVIDIA GPU** — `https://nkscoder.in/blog/bank-statement-analysis-ollama-gpu.html`
+   - On-premises banking AI architecture using Ollama on NVIDIA GPU, Django, Celery, RabbitMQ, Ray, and PostgreSQL.
+7. **Local LLM for Banks & NBFCs** — `https://nkscoder.in/blog/local-llm-for-banks-nbfc.html`
+   - Data residency and privacy guide explaining why Indian banks and NBFCs run local LLMs on private servers.
+8. **Django Fintech Backend Architecture at Scale** — `https://nkscoder.in/blog/django-fintech-backend-architecture.html`
+   - Layered Django REST Framework design, PostgreSQL financial constraints, RBAC, and audit trails.
+9. **Scaling Python with Celery, RabbitMQ & Ray** — `https://nkscoder.in/blog/scaling-python-celery-rabbitmq-ray.html`
+   - Priority queues, idempotent statement reprocessing, and Ray parallel DataFrame processing.
+10. **Ray's Role in LLM Pipelines** — `https://nkscoder.in/blog/ray-role-in-llm-pipelines.html`
+    - How Ray parallelizes PDF preprocessing, text chunking, and multi-GPU Ollama batch inference alongside Celery.
+11. **How AI Reads PDF Documents** — `https://nkscoder.in/blog/how-ai-reads-pdf-documents.html`
+    - Beginner-friendly explanation of PDF text extraction, OCR, chunking, and LLM summarization.
+12. **When Should You Use AI in Your Project?** — `https://nkscoder.in/blog/when-to-use-ai-in-projects.html`
+    - Decision matrix separating unstructured text tasks suited for AI from exact math and security rules best kept deterministic.
+13. **StatementIQ Supports 200+ Indian Bank Statements** — `https://nkscoder.in/blog/statementiq-200-plus-indian-banks.html`
+    - Coverage of 200+ Indian banks and PhonePe/Google Pay/Paytm exports with IFSC/letterhead auto-detection.
+14. **StatementIQ WhatsApp + Smart Budget Alerts** — `https://nkscoder.in/blog/statementiq-whatsapp-budget-alerts.html`
+    - WhatsApp PDF submission for 1-minute FinHealth scoring and smart EMI/spending alerts.
+15. **StatementIQ Launch — Free Bank Statement FinHealth Score** — `https://nkscoder.in/blog/statementiq-bank-statement-analyzer-launch.html`
+    - Overview of StatementIQ's FinHealth score and Hinglish AI chat.
+16. **AI Developer Profile — Nitesh Kumar Singh** — `https://nkscoder.in/blog/nitesh-ai-developer.html`
+    - Comprehensive skills and project overview for Ollama, LangGraph, RAG, Ray, and banking AI.
+17. **AI & LLM Fundamentals Series**
+    - `https://nkscoder.in/blog/prompt-engineering-simple-guide.html`
+    - `https://nkscoder.in/blog/what-is-ollama-local-ai.html`
+    - `https://nkscoder.in/blog/what-is-ray-llm-simple-guide.html`
+    - `https://nkscoder.in/blog/difference-ai-ml-llm-generative-ai.html`
+    - `https://nkscoder.in/blog/llm-for-beginners.html`
+    - `https://nkscoder.in/blog/llm-full-form-meaning-examples.html`
+    - `https://nkscoder.in/blog/llm-means-simple-words-examples.html`
+    - `https://nkscoder.in/blog/what-is-llm-simple-guide.html`

@@ -8,7 +8,7 @@
   <meta name="keywords" content="what is Ray LLM, Ray LLM pipelines, Ray role in LLM, Ray distributed inference, Ray Ollama, Ray Serve, LLM pipeline Python, NKSCoder, Nitesh Kumar Singh, nkscoder.in">
   <meta name="author" content="Nitesh Kumar Singh">
   <link rel="author" href="https://nkscoder.in/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://nkscoder.in/blog/ray-role-in-llm-pipelines.html">
   <meta property="og:type" content="article">
@@ -37,30 +37,72 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "Ray LLM Explained — Pipelines, GPU Scaling & Ollama",
-    "description": "Ray LLM speeds up AI batch jobs — parallel PDF processing, GPU scaling with Ollama and Python in production fintech pipelines.",
-    "image": "https://nkscoder.in/assets/blog/ray-llm-pipelines.jpg",
-    "datePublished": "2026-06-15",
-    "dateModified": "2026-07-10",
-    "author": {
-      "@type": "Person",
-      "name": "Nitesh Kumar Singh",
-      "url": "https://nkscoder.in/",
-      "jobTitle": "AI Developer & Senior Software Developer"
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "Nitesh Kumar Singh",
-      "url": "https://nkscoder.in/"
-    },
-    "url": "https://nkscoder.in/blog/ray-role-in-llm-pipelines.html",
-    "keywords": ["Ray", "LLM", "Ollama", "distributed inference", "Ray Serve", "Ray Data", "Python", "GPU", "NKSCoder", "NKS", "NKS AI", "Nitesh Kumar Singh", "coder", "Nitesh", "Nitesh Kumar", "niteshkumar", "niteshkumarsingh", "NKS Coder", "nkscoder.in", "AI coder", "AI developer", "Python coder"],
-    "articleSection": "AI & Distributed Systems",
-    "inLanguage": "en-US",
-    "isPartOf": { "@id": "https://nkscoder.in/blog/#blog" }
-  }
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Ray LLM Explained — Pipelines, GPU Scaling & Ollama",
+  "description": "Ray LLM speeds up AI batch jobs — parallel PDF processing, GPU scaling with Ollama and Python in production fintech pipelines.",
+  "image": "https://nkscoder.in/assets/blog/ray-llm-pipelines.jpg",
+  "datePublished": "2026-06-15",
+  "dateModified": "2026-07-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nitesh Kumar Singh",
+    "url": "https://nkscoder.in/",
+    "jobTitle": "AI Developer & Senior Software Developer",
+    "@id": "https://nkscoder.in/#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://nkscoder.in/#organization",
+    "name": "NKSCoder",
+    "url": "https://nkscoder.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nkscoder.in/assets/brand/nkscoder-logo-fallback.png"
+    }
+  },
+  "url": "https://nkscoder.in/blog/ray-role-in-llm-pipelines.html",
+  "keywords": [
+    "Ray",
+    "LLM",
+    "Ollama",
+    "distributed inference",
+    "Ray Serve",
+    "Ray Data",
+    "Python",
+    "GPU",
+    "NKSCoder",
+    "NKS",
+    "NKS AI",
+    "Nitesh Kumar Singh",
+    "coder",
+    "Nitesh",
+    "Nitesh Kumar",
+    "niteshkumar",
+    "niteshkumarsingh",
+    "NKS Coder",
+    "nkscoder.in",
+    "AI coder",
+    "AI developer",
+    "Python coder"
+  ],
+  "articleSection": "AI & Distributed Systems",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@id": "https://nkscoder.in/blog/#blog"
+  },
+  "mainEntityOfPage": "https://nkscoder.in/blog/ray-role-in-llm-pipelines.html",
+  "mentions": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://statementiq.in/#software",
+      "name": "StatementIQ",
+      "url": "https://statementiq.in/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web"
+    }
+  ]
+}
   </script>
   <script type="application/ld+json">
   {
@@ -149,6 +191,10 @@
       </figure>
 
       <div class="article-content">
+        <div class="article-answer">
+          <p><strong>Key Engineering Takeaway:</strong> In document AI pipelines, CPU-bound PDF parsing and text chunking stall long before GPU inference does. Pairing <strong>Celery</strong> (durable task queues) with <strong>Ray</strong> (parallel preprocessing, chunking, and multi-GPU <strong>Ollama</strong> batching) keeps throughput high across thousands of bank statements.</p>
+        </div>
+
         <p class="article-lead">
           When teams add LLMs to production systems, the bottleneck is rarely the model alone. Upload a thousand
           bank statements, PDFs with broken tables, and messy CSV exports — and a single Python process collapses
@@ -327,6 +373,8 @@ ray.shutdown()</code></pre>
           <li><strong>Batch across GPUs</strong> — Ray orchestrates multi-GPU Ollama inference without custom threading</li>
           <li><strong>Measure first</strong> — profile where time is spent; add Ray only at the bottleneck</li>
         </ol>
+
+        <p><strong>Related Fintech Guides:</strong> Explore how deterministic parsing and document pipelines power <a href="how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">Indian bank statement analysis</a> and <a href="https://statementiq.in/" rel="noopener noreferrer" target="_blank">StatementIQ — AI Bank Statement Analysis</a>.</p>
 
         <div class="article-cta">
           <p>Building an LLM pipeline with Ray, Ollama, or Django? I help fintech teams ship production AI systems.</p>

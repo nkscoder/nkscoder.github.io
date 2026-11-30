@@ -1,0 +1,56 @@
+# NKS Coder (nkscoder.in)
+
+> Official technical blog and portfolio of **Nitesh Kumar Singh** (Senior Python Backend Developer, New Delhi, India), creator of **StatementIQ — AI Bank Statement Analysis** (https://statementiq.in/). Covers Indian bank statement PDF parsing, deterministic OCR pipelines, ITR/loan underwriting metrics (EOD ABB, FOIR, NACH EMI detection), local LLMs (Ollama, Ray, LangGraph), and production Python/Django/FastAPI fintech architectures.
+
+## Product & Tools
+
+- [StatementIQ — AI Bank Statement Analysis](https://statementiq.in/): Automated bank statement analyzer for 200+ Indian banks (SBI, HDFC, ICICI, Axis, BOB, PNB, Canara, RRBs, cooperatives) plus PhonePe, Google Pay, and Paytm wallet exports.
+- [StatementIQ Bank Statement Analysis Overview](https://statementiq.in/bank-statement-analysis): Deterministic Python parsing + Tesseract OCR pipeline with running-balance verification, UPI merchant extraction, and ITR-ready Excel + PDF reports.
+- [StatementIQ Free Guest Upload](https://statementiq.in/guest-upload): Instant mini preview for Indian bank statement PDFs and Excel files with no login required, HTTPS encryption, in-memory PDF open-password decryption, and 7-day auto-deletion.
+- [StatementIQ FinHealth Check](https://statementiq.in/check-health): Borrower cash-flow readiness score, End-of-Day Average Bank Balance (EOD ABB), EMI load, and bounce diagnostics.
+- [StatementIQ CAM & FOIR Audit Services](https://statementiq.in/services): B2B credit assessment, FOIR calculation, and standardized multi-bank Excel/PDF underwriting packs for CAs, DSAs, and NBFCs.
+
+## Indian Bank Statement Analysis, OCR & ITR Guides
+
+- [Convert Indian Bank Statement PDF to Excel for ITR & Loans (2026)](https://nkscoder.in/blog/convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html): Explains how 12-month SBI, HDFC, ICICI, and BOB PDFs convert into a 3-sheet audit-ready Excel workbook with ISO dates, EOD ABB, FOIR, and ITR categories.
+- [AI PDF Reader & OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)](https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html): Compares coordinate-locked native PDF parsing and 300 DPI Tesseract OCR with running-balance checks against pure LLM extraction.
+- [How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI & BOB PDFs (2026)](https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html): Covers multi-page wrapped narrations, Tesseract OCR, password-protected PDFs, UPI merchant extraction, EOD ABB, NACH EMI detection, and FOIR.
+- [How AI Reads PDF Documents: OCR, Text Extraction & LLMs](https://nkscoder.in/blog/how-ai-reads-pdf-documents.html): Plain-English walkthrough of how AI pipelines combine text extraction, OCR, chunking, and LLMs for PDFs and bank statements.
+
+## NBFC Architecture, Local LLMs & Distributed Python
+
+- [NBFC Bank Statement Analysis — Part 1: Multi-Bank Parsing & FastAPI Platform](https://nkscoder.in/blog/bank-statement-nbfc-part-1-platform-parsing.html): Case study on FastAPI, PostgreSQL, header-row scoring, and flexible PDF/Excel parsing for loan underwriting.
+- [NBFC Bank Statement AI Analysis — Part 2: LangGraph, Hinglish Chat & Credit Reports](https://nkscoder.in/blog/bank-statement-nbfc-part-2-ai-reports.html): Case study on LangGraph fraud/EMI/salary agents, Qdrant Hinglish RAG chat, and NBFC credit assessment PDF reports.
+- [AI Bank Statement Analysis with Ollama & NVIDIA GPU](https://nkscoder.in/blog/bank-statement-analysis-ollama-gpu.html): Production case study running private Ollama LLM inference on NVIDIA GPUs with Django, Celery, Ray, and PostgreSQL.
+- [Local LLM for Banks & NBFCs — Simple Guide With Examples](https://nkscoder.in/blog/local-llm-for-banks-nbfc.html): Explains why banks and NBFCs deploy local LLMs on-premises for data privacy in statement analysis and underwriting.
+- [Django Fintech Backend Architecture at Scale](https://nkscoder.in/blog/django-fintech-backend-architecture.html): Layered Django REST API patterns, PostgreSQL ledger integrity, RBAC, and audit trails from banking and fintech projects.
+- [Scaling Python with Celery, RabbitMQ & Ray](https://nkscoder.in/blog/scaling-python-celery-rabbitmq-ray.html): Distributed Python worker pipeline design using Celery, RabbitMQ priority queues, idempotency, and Ray parallelism.
+- [Ray's Role in LLM Pipelines](https://nkscoder.in/blog/ray-role-in-llm-pipelines.html): Production guide to distributed PDF preprocessing, parallel chunking, and multi-GPU Ollama batch orchestration with Ray.
+
+## StatementIQ Product Updates
+
+- [StatementIQ Supports 200+ Indian Bank Statements — PDF, Excel & UPI](https://nkscoder.in/blog/statementiq-200-plus-indian-banks.html): Overview of StatementIQ coverage across 200+ public, private, small-finance, payments, RRB, and cooperative banks plus UPI wallet exports.
+- [StatementIQ WhatsApp + Smart Budget Alerts — FinHealth Score in 1 Minute](https://nkscoder.in/blog/statementiq-whatsapp-budget-alerts.html): Product update covering WhatsApp PDF FinHealth scoring and smart EMI/spending budget alerts for Indian users.
+- [StatementIQ Launch — Free Bank Statement FinHealth Score](https://nkscoder.in/blog/statementiq-bank-statement-analyzer-launch.html): Launch announcement of StatementIQ's FinHealth score, Hinglish AI chat, and Indian bank statement reports.
+
+## AI, LLM, Ollama & Ray Guides
+
+- [AI Developer Profile — Nitesh Kumar Singh (NKSCoder)](https://nkscoder.in/blog/nitesh-ai-developer.html): Detailed developer profile covering Ollama, LangGraph, RAG, Ray, FastAPI, NVIDIA GPU, and banking fintech expertise.
+- [When Should You Use AI in Your Project?](https://nkscoder.in/blog/when-to-use-ai-in-projects.html): Practical decision framework comparing messy text problems where AI excels against deterministic math and rule-based tasks.
+- [Prompt Engineering in Simple Words](https://nkscoder.in/blog/prompt-engineering-simple-guide.html): Beginner-friendly prompt engineering patterns and developer examples for structured AI outputs.
+- [What Is Ollama? Run AI on Your Own Computer](https://nkscoder.in/blog/what-is-ollama-local-ai.html): Guide to running local Llama and open-weights models offline with Ollama.
+- [What Is Ray LLM in Simple Words?](https://nkscoder.in/blog/what-is-ray-llm-simple-guide.html): Beginner explanation of how Ray runs parallel LLM batch workloads across CPUs and GPUs.
+- [Difference Between AI, ML, LLM, and Generative AI](https://nkscoder.in/blog/difference-ai-ml-llm-generative-ai.html): Clear side-by-side explanation of AI, Machine Learning, LLMs, and Generative AI with banking examples.
+- [LLM for Beginners: Meaning, Basics & First Steps](https://nkscoder.in/blog/llm-for-beginners.html): Step-by-step introduction to Large Language Models and how to try ChatGPT or Ollama.
+- [LLM Full Form, Meaning & Simple Examples](https://nkscoder.in/blog/llm-full-form-meaning-examples.html): Explains what LLM stands for, common model types, and how LLMs differ from general AI.
+- [LLM Means — What It Stands For in Simple Words](https://nkscoder.in/blog/llm-means-simple-words-examples.html): Plain-English examples of Large Language Models for email, coding, and document help.
+- [What Is an LLM? A Simple Guide for Beginners](https://nkscoder.in/blog/what-is-llm-simple-guide.html): Explains how text-trained Large Language Models work and where their limits lie.
+
+## Core Site Pages
+
+- [Home & Portfolio](https://nkscoder.in/): Portfolio of Nitesh Kumar Singh — Senior Python Backend & AI Developer.
+- [Blog & Case Studies Index](https://nkscoder.in/blog/): Complete listing of 23 engineering guides, fintech case studies, and AI tutorials.
+- [NKSCoder Studio](https://nkscoder.in/login/): Interactive studio and developer workspace links.
+- [Contact Nitesh Kumar Singh](https://nkscoder.in/contact.html): Hire or consult with Nitesh Kumar Singh on Python backends, Ollama, LangGraph, and banking AI.
+- [Extended LLM Context](https://nkscoder.in/llms-full.txt): Full structured technical summary and FAQ reference for AI answer engines.
+- [XML Sitemap](https://nkscoder.in/sitemap.xml): Canonical URL index for search crawlers.

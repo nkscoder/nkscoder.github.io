@@ -8,7 +8,7 @@
   <meta name="keywords" content="Celery RabbitMQ, Ray Python, distributed processing, bank statement processing, Nitesh, Nitesh Kumar Singh, NKSCoder, NKS Coder, NKS, NKS AI, coder, AI coder, AI developer, Python coder, Nitesh Kumar, nkscoder.in, niteshkumar, niteshkumarsingh, nkscoder github">
   <meta name="author" content="Nitesh Kumar Singh">
   <link rel="author" href="https://nkscoder.in/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://nkscoder.in/blog/scaling-python-celery-rabbitmq-ray.html">
   <meta property="og:type" content="article">
@@ -35,21 +35,68 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "Scaling Python Workers with Celery, RabbitMQ, and Ray",
-    "description": "Distributed processing patterns for high-volume PDF and CSV ingestion in banking systems.",
-    "image": "https://nkscoder.in/assets/blog/python-celery-rabbitmq-ray.jpg",
-    "datePublished": "2026-06-08",
-    "dateModified": "2026-06-08",
-    "author": { "@type": "Person", "name": "Nitesh Kumar Singh", "url": "https://nkscoder.in/" },
-    "publisher": { "@type": "Person", "name": "Nitesh Kumar Singh", "url": "https://nkscoder.in/" },
-    "url": "https://nkscoder.in/blog/scaling-python-celery-rabbitmq-ray.html",
-    "keywords": ["Celery", "RabbitMQ", "Ray", "Python workers", "NKSCoder", "NKS AI", "Nitesh Kumar Singh", "coder", "Nitesh", "Nitesh Kumar", "niteshkumar", "niteshkumarsingh", "NKS Coder", "NKS", "nkscoder.in", "AI coder", "AI developer", "Python coder"],
-    "articleSection": "Distributed Systems",
-    "inLanguage": "en-US",
-    "isPartOf": { "@id": "https://nkscoder.in/blog/#blog" }
-  }
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Scaling Python Workers with Celery, RabbitMQ, and Ray",
+  "description": "Distributed processing patterns for high-volume PDF and CSV ingestion in banking systems.",
+  "image": "https://nkscoder.in/assets/blog/python-celery-rabbitmq-ray.jpg",
+  "datePublished": "2026-06-08",
+  "dateModified": "2026-06-08",
+  "author": {
+    "@type": "Person",
+    "name": "Nitesh Kumar Singh",
+    "url": "https://nkscoder.in/",
+    "@id": "https://nkscoder.in/#person",
+    "jobTitle": "Senior Python Backend Developer & Creator of StatementIQ"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://nkscoder.in/#organization",
+    "name": "NKSCoder",
+    "url": "https://nkscoder.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nkscoder.in/assets/brand/nkscoder-logo-fallback.png"
+    }
+  },
+  "url": "https://nkscoder.in/blog/scaling-python-celery-rabbitmq-ray.html",
+  "keywords": [
+    "Celery",
+    "RabbitMQ",
+    "Ray",
+    "Python workers",
+    "NKSCoder",
+    "NKS AI",
+    "Nitesh Kumar Singh",
+    "coder",
+    "Nitesh",
+    "Nitesh Kumar",
+    "niteshkumar",
+    "niteshkumarsingh",
+    "NKS Coder",
+    "NKS",
+    "nkscoder.in",
+    "AI coder",
+    "AI developer",
+    "Python coder"
+  ],
+  "articleSection": "Distributed Systems",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@id": "https://nkscoder.in/blog/#blog"
+  },
+  "mainEntityOfPage": "https://nkscoder.in/blog/scaling-python-celery-rabbitmq-ray.html",
+  "mentions": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://statementiq.in/#software",
+      "name": "StatementIQ",
+      "url": "https://statementiq.in/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web"
+    }
+  ]
+}
   </script>
   <script type="application/ld+json">
   {
@@ -114,6 +161,10 @@
       </figure>
 
       <div class="article-content">
+        <div class="article-answer">
+          <p><strong>Key Engineering Takeaway:</strong> Splitting responsibilities across <strong>RabbitMQ</strong> (priority queues and dead-letter durability), <strong>Celery</strong> (idempotent task orchestration), and <strong>Ray</strong> (parallel Pandas/CPU crunching) prevents synchronous Django timeouts when thousands of banking PDFs and CSVs arrive daily.</p>
+        </div>
+
         <p class="article-lead">
           When a Django API starts receiving thousands of bank statements daily, synchronous request handling breaks
           immediately. Here's how I design Python worker pipelines using <strong>Celery</strong>, <strong>RabbitMQ</strong>,
@@ -166,6 +217,8 @@
           <li>Structured JSON logging with correlation IDs across services</li>
           <li>Graceful worker shutdown — finish current task before SIGTERM timeout</li>
         </ul>
+
+        <p><strong>Production Fintech Examples:</strong> See how distributed Python ingestion powers <a href="ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html">AI PDF &amp; OCR bank statement parsing</a> and <a href="https://statementiq.in/" rel="noopener noreferrer" target="_blank">StatementIQ</a>.</p>
 
         <div class="article-cta">
           <p>Scaling a Python backend? Let's talk architecture.</p>

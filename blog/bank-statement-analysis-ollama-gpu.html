@@ -8,7 +8,7 @@
   <meta name="keywords" content="Ollama developer, Ollama AI, AI Ollama, bank statement analysis, NVIDIA GPU Ollama, LangGraph developer, RAG developer, Airtel Payments Bank, Django fintech, LLM developer India, Nitesh Kumar Singh, NKSCoder, nkscoder.in">
   <meta name="author" content="Nitesh Kumar Singh">
   <link rel="author" href="https://nkscoder.in/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
   <link rel="canonical" href="https://nkscoder.in/blog/bank-statement-analysis-ollama-gpu.html">
   <meta property="og:type" content="article">
@@ -37,32 +37,85 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "Building AI Bank Statement Analysis with Ollama on NVIDIA GPU",
-    "description": "How we built a production bank statement analysis platform at Airtel Payments Bank using Ollama, NVIDIA GPU, Django, Celery, and Ray.",
-    "image": "https://nkscoder.in/assets/blog/bank-statement-ollama-gpu.jpg",
-    "datePublished": "2026-06-10",
-    "dateModified": "2026-06-10",
-    "author": {
-      "@type": "Person",
-      "name": "Nitesh Kumar Singh",
-      "alternateName": ["Nitesh", "Nitesh Kumar", "niteshkumar", "niteshkumarsingh", "NKSCoder", "NKS Coder", "NKS", "NKS AI", "coder"],
-      "url": "https://nkscoder.in/",
-      "jobTitle": "Senior Software Developer",
-      "worksFor": { "@type": "Organization", "name": "Quess Corp Ltd" }
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building AI Bank Statement Analysis with Ollama on NVIDIA GPU",
+  "description": "How we built a production bank statement analysis platform at Airtel Payments Bank using Ollama, NVIDIA GPU, Django, Celery, and Ray.",
+  "image": "https://nkscoder.in/assets/blog/bank-statement-ollama-gpu.jpg",
+  "datePublished": "2026-06-10",
+  "dateModified": "2026-06-10",
+  "author": {
+    "@type": "Person",
+    "name": "Nitesh Kumar Singh",
+    "alternateName": [
+      "Nitesh",
+      "Nitesh Kumar",
+      "niteshkumar",
+      "niteshkumarsingh",
+      "NKSCoder",
+      "NKS Coder",
+      "NKS",
+      "NKS AI",
+      "coder"
+    ],
+    "url": "https://nkscoder.in/",
+    "jobTitle": "Senior Software Developer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Quess Corp Ltd"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Nitesh Kumar Singh",
-      "url": "https://nkscoder.in/"
-    },
-    "url": "https://nkscoder.in/blog/bank-statement-analysis-ollama-gpu.html",
-    "keywords": ["bank statement analysis", "Ollama", "NVIDIA GPU", "Django", "fintech", "Airtel Payments Bank", "NKSCoder", "NKS", "NKS AI", "Nitesh Kumar Singh", "coder", "Nitesh", "Nitesh Kumar", "niteshkumar", "niteshkumarsingh", "NKS Coder", "nkscoder.in", "AI coder", "AI developer", "Python coder"],
-    "articleSection": "Case Study",
-    "inLanguage": "en-US",
-    "isPartOf": { "@id": "https://nkscoder.in/blog/#blog" }
-  }
+    "@id": "https://nkscoder.in/#person"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://nkscoder.in/#organization",
+    "name": "NKSCoder",
+    "url": "https://nkscoder.in/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://nkscoder.in/assets/brand/nkscoder-logo-fallback.png"
+    }
+  },
+  "url": "https://nkscoder.in/blog/bank-statement-analysis-ollama-gpu.html",
+  "keywords": [
+    "bank statement analysis",
+    "Ollama",
+    "NVIDIA GPU",
+    "Django",
+    "fintech",
+    "Airtel Payments Bank",
+    "NKSCoder",
+    "NKS",
+    "NKS AI",
+    "Nitesh Kumar Singh",
+    "coder",
+    "Nitesh",
+    "Nitesh Kumar",
+    "niteshkumar",
+    "niteshkumarsingh",
+    "NKS Coder",
+    "nkscoder.in",
+    "AI coder",
+    "AI developer",
+    "Python coder"
+  ],
+  "articleSection": "Case Study",
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@id": "https://nkscoder.in/blog/#blog"
+  },
+  "mainEntityOfPage": "https://nkscoder.in/blog/bank-statement-analysis-ollama-gpu.html",
+  "mentions": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://statementiq.in/#software",
+      "name": "StatementIQ",
+      "url": "https://statementiq.in/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web"
+    }
+  ]
+}
   </script>
   <script type="application/ld+json">
   {
@@ -127,6 +180,10 @@
       </figure>
 
       <div class="article-content">
+        <div class="article-answer">
+          <p><strong>Key Engineering Takeaway:</strong> At Airtel Payments Bank (via Quess Corp Ltd), running local <strong>Ollama</strong> models on on-premises <strong>NVIDIA GPUs</strong> with Django, Celery, RabbitMQ, Ray, and PostgreSQL eliminated external API data exposure while processing thousands of PDF, CSV, and XML bank statements. Pairing deterministic parsers for structured fields with local LLM inference for ambiguous narrations delivered the best accuracy-to-speed ratio.</p>
+        </div>
+
         <p class="article-lead">
           At <strong>Airtel Payments Bank</strong> through <strong>Quess Corp Ltd</strong>, I lead development of an
           AI-powered bank statement analysis platform. The goal: ingest thousands of statements in PDF, CSV, and XML
@@ -196,6 +253,8 @@
           <li>Design idempotent Celery tasks — statement reprocessing is inevitable</li>
           <li>Log LLM confidence scores; human review queues save production incidents</li>
         </ol>
+
+        <p><strong>Related Guides &amp; Live Tool:</strong> Read the newer production deep dives on <a href="how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">how Indian bank statement analysis works (SBI, HDFC, ICICI &amp; BOB)</a> and <a href="ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html">deterministic AI PDF parsing &amp; OCR</a>, or test live Indian bank PDF parsing on <a href="https://statementiq.in/" rel="noopener noreferrer" target="_blank">StatementIQ — AI Bank Statement Analysis</a>.</p>
 
         <div class="article-cta">
           <p>Building something similar? I help fintech teams with Django, AI integration, and GPU workloads.</p>

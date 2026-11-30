@@ -1,10 +1,27 @@
 User-agent: *
 Allow: /
 
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://nkscoder.in/sitemap.xml
 
+# LLM Discovery: https://nkscoder.in/llms.txt
+# Extended Context: https://nkscoder.in/llms-full.txt
 # Humans: https://nkscoder.in/humans.txt
-
 # IndexNow key file: https://nkscoder.in/7fe4692b4ebeebafca3c1c8b941af099.txt
-# Google Search Console: verify at https://search.google.com/search-console
-#   → Add property nkscoder.in → DNS TXT (Cloudflare) or HTML meta tag in index.html
