@@ -41,6 +41,8 @@
 
 ## Complete Article Index & Key Takeaways
 
+0. **How Banks Detect EMI Bounces & Salary Consistency in Indian Bank Statements (2026)** — `https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html`
+   - Why a 760+ CIBIL score still faces loan rejection due to `NACH RTN` / `ECS INW CHG` bounces, unlabelled NEFT salary cadence checks, circular round-trip transfer netting, and FOIR/EOD ABB pre-checks.
 1. **Convert Indian Bank Statement PDF to Excel for ITR & Loans (2026)** — `https://nkscoder.in/blog/convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html`
    - Why `Ctrl+C` breaks Indian dates and `2,40,000.00` lakhs commas, how the 3-sheet Excel workbook is structured, `compute_eod_abb` calendar-day logic, and ITR vs. B2B CAM/FOIR workflows.
 2. **AI PDF Reader & OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)** — `https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html`

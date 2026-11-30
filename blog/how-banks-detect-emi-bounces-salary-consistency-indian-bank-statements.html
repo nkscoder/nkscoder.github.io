@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How Banks Detect EMI Bounces &amp; Salary Consistency in Indian Bank Statements (2026)</title>
+  <meta name="description" content="Learn how Indian banks and NBFCs audit bank statements for NACH/EMI bounces, true salary consistency, and EOD bank balances—and how to pre-check your statement with StatementIQ.">
+  <meta name="keywords" content="EMI bounce detection Indian bank statement, NACH return loan rejection, salary consistency verification bank statement, FOIR calculation India, EOD average bank balance, NBFC underwriting red flags, StatementIQ, Nitesh Kumar Singh, NKSCoder">
+  <meta name="author" content="Nitesh Kumar Singh">
+  <link rel="author" href="https://nkscoder.in/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NKSCoder">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html">
+  <meta property="og:title" content="How Banks Detect EMI Bounces &amp; Salary Consistency in Indian Bank Statements (2026)">
+  <meta property="og:description" content="Learn how Indian banks and NBFCs audit bank statements for NACH/EMI bounces, true salary consistency, and EOD bank balances—and how to pre-check your statement with StatementIQ.">
+  <meta property="og:image" content="https://nkscoder.in/assets/blog/emi-bounce-salary-verification-hero.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="How Indian banks and NBFCs audit bank statements for EMI bounces, salary consistency, EOD ABB, and FOIR">
+  <meta property="article:published_time" content="2026-11-30">
+  <meta property="article:modified_time" content="2026-11-30">
+  <meta property="article:author" content="Nitesh Kumar Singh">
+  <meta property="article:section" content="Engineering &amp; Fintech">
+  <meta property="article:tag" content="EMI Bounce Detection">
+  <meta property="article:tag" content="Salary Consistency">
+  <meta property="article:tag" content="NACH Return">
+  <meta property="article:tag" content="FOIR">
+  <meta property="article:tag" content="Loan Underwriting">
+  <meta property="article:tag" content="StatementIQ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Banks Detect EMI Bounces &amp; Salary Consistency in Indian Bank Statements (2026)">
+  <meta name="twitter:description" content="Why a 760+ CIBIL score isn't enough when bank statements hide NACH bounces, irregular salary credits, or circular transfers.">
+  <meta name="twitter:image" content="https://nkscoder.in/assets/blog/emi-bounce-salary-verification-hero.jpg">
+  <link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../styles.css" as="style">
+  <link rel="stylesheet" href="../assets/fonts/fonts-inter.css">
+  <link rel="stylesheet" href="../assets/fonts/fonts-mono.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How Banks & NBFCs Detect EMI Bounces, Salary Consistency & Cash-Flow Red Flags in Indian Bank Statements (2026)",
+    "description": "Learn how Indian banks and NBFCs audit bank statements for NACH/EMI bounces, true salary consistency, and EOD bank balances—and how to pre-check your statement with StatementIQ.",
+    "image": "https://nkscoder.in/assets/blog/emi-bounce-salary-verification-hero.jpg",
+    "datePublished": "2026-11-30",
+    "dateModified": "2026-11-30",
+    "author": {
+      "@type": "Person",
+      "@id": "https://nkscoder.in/#person",
+      "name": "Nitesh Kumar Singh",
+      "url": "https://nkscoder.in/",
+      "jobTitle": "Senior Python Backend Developer & Creator of StatementIQ"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://nkscoder.in/#organization",
+      "name": "NKSCoder",
+      "url": "https://nkscoder.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nkscoder.in/assets/brand/nkscoder-logo-fallback.png"
+      }
+    },
+    "url": "https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html",
+    "mainEntityOfPage": "https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html",
+    "about": [
+      { "@type": "Thing", "name": "EMI bounce detection and salary verification in Indian bank statements" },
+      { "@type": "SoftwareApplication", "@id": "https://statementiq.in/#software", "name": "StatementIQ", "url": "https://statementiq.in/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web" }
+    ],
+    "mentions": [
+      { "@type": "SoftwareApplication", "@id": "https://statementiq.in/#software", "name": "StatementIQ", "url": "https://statementiq.in/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web" }
+    ],
+    "keywords": [
+      "EMI bounce detection",
+      "NACH return loan rejection",
+      "salary consistency bank statement",
+      "FOIR calculation India",
+      "EOD average bank balance",
+      "NBFC underwriting red flags",
+      "StatementIQ"
+    ],
+    "articleSection": "Engineering & Fintech",
+    "inLanguage": "en-IN",
+    "isPartOf": { "@id": "https://nkscoder.in/blog/#blog" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nkscoder.in/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://nkscoder.in/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "EMI Bounces & Salary Verification", "item": "https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How many NACH or EMI bounces in a bank statement cause loan rejection in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Even one or two inward NACH or cheque bounces due to insufficient funds in the last 6 to 12 months can trigger manual scrutiny or outright rejection for prime bank loans. Technical bounces (such as mandate mismatches) are viewed less harshly than balance-shortage returns, especially if your EOD balance recovered quickly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do banks verify salary credits in a savings account statement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Automated underwriting checks monthly date cadence (for example, credits landing around the 1st to 7th of each month), consistent amounts, and corporate payment rails like NEFT, RTGS, or CMS bulk payroll rather than one-off UPI or IMPS transfers from individuals."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I check my bank statement's FOIR and bounce flags before applying for a loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can upload your 3-, 6-, or 12-month Indian bank statement PDF or Excel file on StatementIQ over HTTPS without signing in for an instant mini preview of your EOD balance trend, EMI load, and bounce flags. Only the PDF open password is used in memory, and files auto-delete after 7 days."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+  <header class="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="../index.html" class="logo" aria-label="NKSCoder home">
+        <picture>
+          <source type="image/avif" srcset="../assets/brand/nkscoder-logo-72.avif" width="72" height="72">
+          <source type="image/webp" srcset="../assets/brand/nkscoder-logo-72.webp" width="72" height="72">
+          <img src="../assets/brand/nkscoder-logo-fallback.png" alt="NKSCoder logo" class="logo-img" width="36" height="36" decoding="async">
+        </picture>
+        <span class="logo-text"><span class="logo-bracket">&lt;</span>NKSCoder<span class="logo-bracket">/&gt;</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="/blog/" class="nav-link active">Blog</a></li>
+        <li><a href="/login/" class="nav-link">Studio</a></li>
+        <li><a href="/contact.html" class="nav-link nav-link--cta">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="article-page">
+    <article class="container article">
+      <nav class="article-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> · <a href="/blog/">Blog</a> · EMI Bounces &amp; Salary Verification
+      </nav>
+
+      <header class="article-header">
+        <span class="blog-tag">Engineering · Underwriting · Risk Signals</span>
+        <h1>How Banks &amp; NBFCs Detect EMI Bounces, Salary Consistency &amp; Cash-Flow Red Flags in Indian Bank Statements (2026)</h1>
+        <p class="article-meta">
+          By <strong>Nitesh Kumar Singh</strong> · Senior Python Backend Developer · Creator of StatementIQ ·
+          <time datetime="2026-11-30">November 30, 2026</time>
+        </p>
+      </header>
+
+      <figure class="article-hero-img">
+        <picture>
+          <source type="image/avif" srcset="../assets/blog/emi-bounce-salary-verification-hero.avif">
+          <source type="image/webp" srcset="../assets/blog/emi-bounce-salary-verification-hero.webp">
+          <img src="../assets/blog/emi-bounce-salary-verification-hero.jpg" alt="How Indian banks and NBFCs detect EMI bounces, salary consistency, EOD ABB, and FOIR in bank statements" width="1280" height="720" decoding="async">
+        </picture>
+      </figure>
+
+      <div class="article-content">
+        <div class="article-answer">
+          <p><strong>Key Engineering &amp; Borrower Takeaway (TL;DR):</strong> A 760+ CIBIL score won't save a loan file if your 12-month bank statement hides two accidental <code>NACH RTN</code> bounces, erratic salary narration tags, or last-minute circular transfers. Indian lenders audit three deterministic signals—<strong>recurring payroll cadence</strong>, <strong>NACH/ECS return flags plus FOIR</strong>, and <strong>End-of-Day Average Bank Balance (EOD ABB)</strong>. <a href="https://statementiq.in/bank-statement-analysis" rel="noopener noreferrer" target="_blank">StatementIQ bank statement analysis</a> extracts these exact underwriting checks automatically before you apply.</p>
+        </div>
+
+        <h2>1. Why a 760+ CIBIL Score Still Gets Rejected at Login</h2>
+        <p class="article-lead">
+          Last year, a friend with a clean 772 CIBIL score applied for a ₹45 lakh home loan. He expected fast approval. Four days later, the bank's credit team flagged his file and trimmed his eligible amount by almost 30%.
+        </p>
+        <p>
+          What went wrong? Two things buried inside his 35-page savings statement. First, two small ₹3,200 SIP/consumer-durable NACH debits had bounced five months earlier because his salary shifted accounts by two days—leaving <code>NACH RTN</code> and <code>ECS INW CHG</code> penalty lines he'd completely forgotten about. Second, his startup employer paid via plain NEFT without a standard <code>SAL</code> tag, making his salary look like irregular transfers.
+        </p>
+        <p>
+          One bounce hurts. Numbers tell the truth, and credit underwriters trust your bank ledger far more than a salary slip PDF. Before we look at how these checks work in code, make sure your underlying ledger is parsed cleanly first—see <a href="how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html">how Indian bank statement analysis works across SBI, HDFC, ICICI, and BOB</a>, our <a href="ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html">deterministic PDF and OCR guide</a>, and <a href="convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html">how to convert Indian bank statement PDFs into 3-sheet Excel workbooks</a>.
+        </p>
+
+        <h2>2. Salary Consistency vs. Irregular Credits (How Parsers Verify True Income)</h2>
+        <p>
+          Here's a rule every fintech developer learns in week one: <strong>you can't sum total credits and call it income</strong>. If a borrower borrows ₹1,00,000 from a friend via UPI, moves ₹80,000 between their own HDFC and SBI savings accounts, and gets a ₹15,000 flight refund, total credits spike—yet monthly earning power hasn't moved by a single rupee.
+        </p>
+        <p>
+          When we audit a 12-month reconciled statement, the pipeline splits into three parallel verification lanes before producing a score or Credit Appraisal Memo (CAM):
+        </p>
+
+        <figure class="article-diagram" role="img" aria-label="Flowchart showing how automated underwriting audits a 12-month reconciled bank ledger across inflow verification, obligation and bounce scan, and liquidity FOIR check">
+          <svg viewBox="0 0 920 470" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <rect width="920" height="470" rx="14" fill="#12121a"/>
+            <text x="460" y="34" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="16" font-weight="700">How Automated Underwriting Audits a 12-Month Bank Statement</text>
+
+            <rect x="285" y="54" width="350" height="48" rx="10" fill="#16161f" stroke="#818cf8" stroke-width="1.5"/>
+            <text x="460" y="83" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Reconciled Bank Ledger (12 Months)</text>
+
+            <line x1="460" y1="102" x2="460" y2="128" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="160" y1="128" x2="760" y2="128" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="160" y1="128" x2="160" y2="154" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="460" y1="128" x2="460" y2="154" stroke="#22d3ee" stroke-width="2"/>
+            <line x1="760" y1="128" x2="760" y2="154" stroke="#22d3ee" stroke-width="2"/>
+
+            <rect x="30" y="154" width="260" height="196" rx="10" fill="#101820" stroke="#22d3ee"/>
+            <text x="160" y="182" text-anchor="middle" fill="#22d3ee" font-family="system-ui,sans-serif" font-size="14" font-weight="700">1 · Inflow Verification</text>
+            <rect x="46" y="200" width="228" height="60" rx="6" fill="#12241f"/>
+            <text x="160" y="224" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Payroll NEFT / RTGS Pattern</text>
+            <text x="160" y="244" text-anchor="middle" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="11">Fixed date window + CMS trail</text>
+            <rect x="46" y="274" width="228" height="60" rx="6" fill="#1f1622"/>
+            <text x="160" y="298" text-anchor="middle" fill="#c4b5fd" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Irregular UPI / Self-Transfers</text>
+            <text x="160" y="318" text-anchor="middle" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="11">Netted out from true income</text>
+
+            <rect x="330" y="154" width="260" height="196" rx="10" fill="#1a1218" stroke="#f87171"/>
+            <text x="460" y="182" text-anchor="middle" fill="#f87171" font-family="system-ui,sans-serif" font-size="14" font-weight="700">2 · Obligation &amp; Bounce Scan</text>
+            <rect x="346" y="200" width="228" height="60" rx="6" fill="#16161f"/>
+            <text x="460" y="224" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="12" font-weight="700">NACH / ECS Debits</text>
+            <text x="460" y="244" text-anchor="middle" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="11">Active EMIs &amp; NBFC mandates</text>
+            <rect x="346" y="274" width="228" height="60" rx="6" fill="#2a1620"/>
+            <text x="460" y="298" text-anchor="middle" fill="#fda4af" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Inward Return / Insuff. Funds</text>
+            <text x="460" y="318" text-anchor="middle" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="11">NACH RTN &amp; ECS INW CHG flags</text>
+
+            <rect x="630" y="154" width="260" height="196" rx="10" fill="#151624" stroke="#818cf8"/>
+            <text x="760" y="182" text-anchor="middle" fill="#818cf8" font-family="system-ui,sans-serif" font-size="14" font-weight="700">3 · Liquidity &amp; FOIR Check</text>
+            <rect x="646" y="200" width="228" height="60" rx="6" fill="#16161f"/>
+            <text x="760" y="224" text-anchor="middle" fill="#e8e8ed" font-family="system-ui,sans-serif" font-size="12" font-weight="700">EOD Average Bank Balance</text>
+            <text x="760" y="244" text-anchor="middle" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="11">Day-end cash across 365 days</text>
+            <rect x="646" y="274" width="228" height="60" rx="6" fill="#12241f"/>
+            <text x="760" y="298" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="12" font-weight="700">EMI-to-Income Ratio (FOIR)</text>
+            <text x="760" y="318" text-anchor="middle" fill="#b4b4c8" font-family="system-ui,sans-serif" font-size="11">Affordability &amp; stress cushion</text>
+
+            <line x1="160" y1="350" x2="460" y2="386" stroke="#34d399" stroke-width="2"/>
+            <line x1="460" y1="350" x2="460" y2="386" stroke="#34d399" stroke-width="2"/>
+            <line x1="760" y1="350" x2="460" y2="386" stroke="#34d399" stroke-width="2"/>
+            <rect x="235" y="386" width="450" height="52" rx="10" fill="#12241f" stroke="#34d399" stroke-width="1.5"/>
+            <text x="460" y="417" text-anchor="middle" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="15" font-weight="700">FinHealth Score &amp; Underwriter CAM Report</text>
+          </svg>
+          <figcaption>Figure 1 — Automated underwriting checks payroll cadence, NACH/EMI bounces, and EOD ABB + FOIR in parallel before issuing a FinHealth score or CAM report.</figcaption>
+        </figure>
+
+        <p>
+          So how do we tell real payroll apart from noise when an employer doesn't put <code>SALARY</code> in the narration? We look at three deterministic clues:
+        </p>
+        <ul>
+          <li><strong>Rail &amp; counterparty stability:</strong> Employer payroll almost always travels over corporate <code>NEFT</code>, <code>RTGS</code>, or <code>CMS</code> bulk settlement rails from the same company entity name month after month—not random P2P UPI handles.</li>
+          <li><strong>Date cadence window:</strong> Real salaries land in a tight calendar band (for example, the 1st to 7th or last working day of every month, allowing for Sunday shifts).</li>
+          <li><strong>Amount variance tolerance:</strong> Base pay stays flat or moves predictably with TDS/bonus cycles, whereas ad-hoc business or friend transfers swing wildly.</li>
+        </ul>
+
+        <p>Here is a stripped-down Python check showing how we measure monthly inflow cadence and variance across grouped credits (just the logic, no proprietary weights):</p>
+
+        <pre><code>def check_salary_cadence(credits, min_months=3, max_cv=0.15):
+    monthly_totals = group_credits_by_month(credits)
+    if len(monthly_totals) &lt; min_months:
+        return False
+    mean_amt = sum(monthly_totals.values()) / len(monthly_totals)
+    variance = sum((v - mean_amt) ** 2 for v in monthly_totals.values()) / len(monthly_totals)
+    return mean_amt &gt; 0 and (variance ** 0.5) / mean_amt &lt;= max_cv</code></pre>
+
+        <h2>3. NACH/EMI Bounces, FOIR &amp; Pre-Loan Self-Audit</h2>
+        <p>
+          Once income is verified, the next stop is obligations and discipline. Every lender in India computes your <strong>Fixed Obligation to Income Ratio (FOIR)</strong>—total active monthly EMIs divided by net verified monthly income. If your FOIR crosses roughly 50–55%, new loan eligibility shrinks quickly.
+        </p>
+        <p>
+          Even worse than high FOIR is a hidden bounce. Many borrowers don't realize that a failed ₹1,800 EMI auto-debit leaves two separate lines in an SBI or HDFC statement: the returned NACH attempt and a ₹295–₹590 bank penalty debited two days later. Automated scanners catch every one of these red flags:
+        </p>
+
+        <div class="article-table-wrap">
+          <table class="article-table">
+            <thead>
+              <tr>
+                <th>Red Flag Signal</th>
+                <th>How It Appears in Bank PDFs</th>
+                <th>Underwriter Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NACH / ECS EMI Bounce</strong></td>
+                <td><code>NACH RTN</code>, <code>ECS DR RTN</code>, <code>INSUFF FUNDS</code>, plus <code>ECS INW CHG</code> penalty debits</td>
+                <td>Immediate query or rejection if 2+ balance-shortage returns appear in 6–12 months</td>
+              </tr>
+              <tr>
+                <td><strong>Inward Cheque Return</strong></td>
+                <td><code>CHQ RET</code>, <code>CLG RETURN</code>, <code>OUTWARD/INWARD RET CHG</code></td>
+                <td>Signals severe cash-timing stress; triggers collateral or guarantor review</td>
+              </tr>
+              <tr>
+                <td><strong>Circular Round-Trip Transfers</strong></td>
+                <td>Large credit into account A followed within 24–72 hours by an identical debit to linked account B</td>
+                <td>Netted out from turnover so inflated deposits don't artificially boost loan size</td>
+              </tr>
+              <tr>
+                <td><strong>Month-End Low Liquidity</strong></td>
+                <td>Healthy 1st-of-month balance, followed by sub-₹5,000 EOD ABB for 20+ days and <code>AMB CHG</code> penalties</td>
+                <td>Caps sanctioned loan limit even when monthly salary looks strong on paper</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          If you're planning to apply for a home, personal, or car loan in the next 90 days, run a <a href="https://statementiq.in/check-health" rel="noopener noreferrer" target="_blank">StatementIQ FinHealth check</a> first. Seeing your EOD ABB trend, detected EMIs, and bounce flags upfront lets you fix low-balance weeks or explain a one-off technical bounce before a formal bank inquiry hits CIBIL.
+        </p>
+        <p>
+          For CAs, DSAs, and NBFC credit teams reviewing dozens of borrower files every week, a <a href="https://statementiq.in/services" rel="noopener noreferrer" target="_blank">StatementIQ CAM and FOIR audit</a> standardizes messy multi-bank PDFs into one consistent risk report—no manual hunting through 35-page ledgers.
+        </p>
+
+        <h2>4. 30-Second Pre-Loan Check Workflow</h2>
+        <p>
+          You don't need underwriting software installed locally to check what a lender sees in your statement. Here's how to run a pre-loan audit in half a minute:
+        </p>
+        <ol>
+          <li><strong>Step 1 — Download your 6- or 12-month statement:</strong> Grab the official PDF or Excel file from SBI YONO, HDFC NetBanking, ICICI iMobile, Axis, or BOB World. Native digital PDFs give the fastest pass, and scanned passbooks route through OCR automatically.</li>
+          <li><strong>Step 2 — Upload for an instant preview:</strong> Open the <a href="https://statementiq.in/guest-upload" rel="noopener noreferrer" target="_blank">free instant preview on StatementIQ</a>. No sign-up is required for the mini preview. If your PDF is encrypted with a PAN+DOB or Customer ID password, enter only that document open password—it's unlocked in memory over HTTPS, and we never ask for net banking logins or OTPs.</li>
+          <li><strong>Step 3 — Inspect red flags &amp; export full audit reports:</strong> Review your EOD ABB trend, recurring EMI load, and bounce alerts immediately. Uploaded files auto-delete after 7 days. Need the complete Excel workbook + PDF audit report for your CA, DSA, or loan file? Unlock the full pack starting at ₹99.</li>
+        </ol>
+
+        <div class="article-cta">
+          <p><strong>Pre-Check Your Bank Statement Before Loan Login (30 Seconds)</strong><br>Spot NACH/EMI bounces, FOIR pressure, and EOD ABB drops with no sign-up required for the preview. Encrypted HTTPS, in-memory PDF unlock, 7-day auto-deletion, and full Excel + PDF audits from ₹99.</p>
+          <a href="https://statementiq.in/guest-upload" class="btn btn--primary" rel="noopener noreferrer" target="_blank">Try Free Instant Preview &rarr;</a>
+        </div>
+
+        <h2>5. Frequently Asked Questions (FAQ)</h2>
+
+        <h3>How many NACH or EMI bounces in a bank statement cause loan rejection in India?</h3>
+        <p>
+          Even one or two inward NACH or cheque bounces due to insufficient funds in the last 6 to 12 months can trigger manual scrutiny or outright rejection for prime bank loans. Technical bounces (such as mandate mismatches) are viewed less harshly than balance-shortage returns, especially if your EOD balance recovered quickly.
+        </p>
+
+        <h3>How do banks verify salary credits in a savings account statement?</h3>
+        <p>
+          Automated underwriting checks monthly date cadence (for example, credits landing around the 1st to 7th of each month), consistent amounts, and corporate payment rails like NEFT, RTGS, or CMS bulk payroll rather than one-off UPI or IMPS transfers from individuals.
+        </p>
+
+        <h3>Can I check my bank statement's FOIR and bounce flags before applying for a loan?</h3>
+        <p>
+          Yes. You can upload your 3-, 6-, or 12-month Indian bank statement PDF or Excel file on StatementIQ over HTTPS without signing in for an instant mini preview of your EOD balance trend, EMI load, and bounce flags. Only the PDF open password is used in memory, and files auto-delete after 7 days.
+        </p>
+
+        <p class="article-disclosure">
+          <strong>Disclosure:</strong> StatementIQ is built and maintained by Nitesh Kumar Singh.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Nitesh Kumar Singh · <a href="https://nkscoder.in">nkscoder.in</a></p>
+      <div class="footer-links">
+        <a href="/blog/">← Back to Blog</a>
+        <a href="/login/">Studio</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js" defer></script>
+</body>
+</html>

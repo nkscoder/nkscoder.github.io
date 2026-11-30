@@ -12,6 +12,7 @@
 
 ## Indian Bank Statement Analysis, OCR & ITR Guides
 
+- [How Banks Detect EMI Bounces & Salary Consistency in Indian Bank Statements (2026)](https://nkscoder.in/blog/how-banks-detect-emi-bounces-salary-consistency-indian-bank-statements.html): Explains how Indian banks and NBFCs audit 12-month statements for NACH/ECS bounces, true payroll cadence vs. irregular UPI credits, circular transfers, FOIR, and EOD ABB.
 - [Convert Indian Bank Statement PDF to Excel for ITR & Loans (2026)](https://nkscoder.in/blog/convert-indian-bank-statement-pdf-to-excel-for-itr-loan-underwriting.html): Explains how 12-month SBI, HDFC, ICICI, and BOB PDFs convert into a 3-sheet audit-ready Excel workbook with ISO dates, EOD ABB, FOIR, and ITR categories.
 - [AI PDF Reader & OCR for Indian Bank Statements: Deterministic Parsing vs LLMs (2026)](https://nkscoder.in/blog/ai-pdf-reader-ocr-indian-bank-statements-deterministic-parsing.html): Compares coordinate-locked native PDF parsing and 300 DPI Tesseract OCR with running-balance checks against pure LLM extraction.
 - [How Indian Bank Statement Analysis Works: Parsing SBI, HDFC, ICICI & BOB PDFs (2026)](https://nkscoder.in/blog/how-indian-bank-statement-analysis-works-sbi-hdfc-icici-bob.html): Covers multi-page wrapped narrations, Tesseract OCR, password-protected PDFs, UPI merchant extraction, EOD ABB, NACH EMI detection, and FOIR.
